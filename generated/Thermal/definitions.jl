@@ -201,4 +201,5 @@ end
 
 include("CapacitanceBlock_definition.jl")
 include("Normalizer_definition.jl")
+include("TemperatureOutputs_definition.jl")
 include("ThermalDynamics_definition.jl")
