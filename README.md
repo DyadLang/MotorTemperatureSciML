@@ -13,6 +13,16 @@ published model's generalization performance from much broader training data.
 
 ![Free-running prediction on the training profile](assets/validation_training_profile.png)
 
+## Get this demo
+
+This demo is part of the [DyadDemos](https://github.com/DyadLang/DyadDemos) collection.
+Get it on its own with:
+
+```sh
+git clone https://github.com/DyadLang/MotorTemperatureSciML.git
+cd MotorTemperatureSciML
+```
+
 ## Try the demo
 
 The input profiles, calibrated parameters, and reference predictions are
