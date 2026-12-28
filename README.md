@@ -6,10 +6,15 @@ transfer; a thermal model integrates these into temperature predictions.
 This Dyad demo shows how to train that combined model and check its accuracy
 in a continuous simulation.
 
-The shipped fit is accurate on its training profile, but errors on unseen
-profiles remain around **7–28 °C RMS**. This is a demonstration of training
-and validation using a single drive profile; it does not reproduce the
-published model's generalization performance from much broader training data.
+The demo has two parts:
+
+- **[Duty cycle check](#duty-cycle-check):** a fit on five measured cycles that
+  predicts if a new duty cycle makes the motor too hot. On 54 unseen cycles, the
+  mean RMS error is 2.2 °C (winding) and 2.5 °C (magnet).
+- **Training on one drive profile:** how the training works, step by step. That fit
+  is accurate on its training profile, but its errors on unseen profiles remain
+  around **7–28 °C RMS**. It does not reproduce the published model's
+  generalization performance from much broader training data.
 
 ![Free-running prediction on the training profile](assets/validation_training_profile.png)
 
@@ -130,6 +135,37 @@ without `--out-dir` writes to `runs/training/`. Validation defaults to the
 relative paths are relative to the working directory. `story.jl --out-dir`
 also keeps A2's exported weights and A3's reload in that directory. Reusing a run directory
 replaces its previous outputs. The committed data and README plots remain intact.
+
+## Duty cycle check
+
+Run the analysis `DutyCycles.DutyCycleApp` in Dyad Studio, or from Julia:
+
+```julia
+using MotorTemperatureSciML
+MotorTemperatureSciML.DutyCycles.DutyCycleApp()
+```
+
+Select a measured duty cycle and select **Run**. Each run solves the model and gives
+one of three answers: *within limits*, *too hot* or *bench test*. The app asks for a
+bench test if a predicted peak is near its limit, or if the cycle leaves the torque
+and speed range of the training cycles. Select **Show measurement** to compare.
+
+![Duty cycle app](assets/duty_cycle_app.png)
+
+Results on the 54 test cycles, which were not used for the fit or the decision rule:
+
+| Model, fitted on five cycles | Fitted values | Mean RMS error, winding / magnet | Correct prediction, too hot or not |
+|---|---|---|---|
+| Thermal neural network | 537 | 2.2 / 2.5 °C | 50 of 54 |
+| Formulas in place of the two networks | 31 | 2.2 / 2.8 °C | 51 of 54 |
+
+With the neural network, 33 cycles get a clear answer and none of these is wrong. The
+other 21 need a bench test. On this motor, simple formulas do as well as the networks.
+
+**Limits:** one motor and its cooling, measured currents and voltages as inputs, and
+measured starting temperatures. A different motor needs new data and a new fit. The
+120 °C winding and 90 °C magnet limits are example values, not ratings of this motor.
+Method, full results and commands: [docs/duty-cycle-check.md](docs/duty-cycle-check.md).
 
 ## How the model works
 
@@ -267,8 +303,10 @@ obtained very differently: the upstream notebook trains on the whole Paderborn
 training set, 66 profiles and 176 h of data, and generalises to the held-out
 profiles far better than either column here. Training over several profiles
 at once, one experiment per profile inside the stochastic multiple-shooting
-loop, is not yet supported on the Dyad side, so this demo trains on one
-profile and uses the other three only as a stress test. On that test the Dyad
+loop, is not yet supported on the Dyad side, so this part trains on one
+profile and uses the other three only as a stress test. (The
+[duty cycle check](#duty-cycle-check) fits five profiles together, with single shooting
+instead.) On that stress test the Dyad
 fit stays bounded and tracks the shape of the unseen profiles with a 7–28 °C
 error; the reference fit runs away on all three (its curves leave the frame in
 the figure above, whose axes follow the measurement). The two share the same
@@ -370,6 +408,8 @@ criterion unchanged.
 | `scripts/train_stochastic_ms.jl` | Calibration run |
 | `scripts/validate_calibration.jl` | Free-running validation and plots |
 | `scripts/animate_sms_training.jl` | Training animation |
+| `dyad/DutyCycles/` | Duty cycle app and the single checks |
+| `src/duty_cycle.jl`, `src/app/` | Decision rule, and the page and local server of the app |
 | `scripts/prepare_data.jl` | Re-slice profiles from `measures_v2.csv` into Parquet |
 | `scripts/train_pytorch_reference.py` | The reference PyTorch TNN trained on the same profile; writes new predictions under `runs/` |
 | `assets/data/` | Shipped profiles, calibration, normalisation constants, and PyTorch reference predictions |
@@ -406,8 +446,9 @@ The **Paderborn PMSM temperature dataset**
 ([Electric Motor Temperature](https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature)
 on Kaggle, DOI `10.34740/KAGGLE/DSV/2161054`, by the TNN authors): 185 hours
 of test-bench measurements at 2 Hz across 69 drive profiles. `assets/data/`
-ships the training profile (`profile_17.parquet`) and the three held-out profiles
-the upstream notebook evaluates on (`profile_60/62/74.parquet`), sliced by
+ships the training profile (`profile_17.parquet`), the three held-out profiles
+the upstream notebook evaluates on (`profile_60/62/74.parquet`) and the profiles of
+the duty cycle check (`profile_2/24/36/47/51/71/79.parquet`), sliced by
 `scripts/prepare_data.jl` (use `--out-dir` to inspect regenerated data separately).
 The files are zstd-compressed
 [Parquet](https://parquet.apache.org/) with the full Float64 precision of the

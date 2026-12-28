@@ -184,7 +184,6 @@ export TestTNNModelAnalysis__System
   var"maxiters"::Int = 0
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
-  # 
   # Test harness for the full `TNNModel` driven with constant inputs.
   # 
   # With small random weights (the default `scaled_kaiming(1e-8)` init in the Lux

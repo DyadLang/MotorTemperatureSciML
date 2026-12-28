@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <title>Ordinary loss formulas</title>
+  <rect x="4" y="4" width="992" height="992" fill="#fff" stroke="#008a19" stroke-width="8"/>
+  <path d="M180 800 V180 M180 800 H850" fill="none" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
+  <path d="M180 790 Q560 760 800 230" fill="none" stroke="#e05a3a" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 760 L800 520" fill="none" stroke="#087fa3" stroke-width="22" stroke-linecap="round"/>
+</svg>

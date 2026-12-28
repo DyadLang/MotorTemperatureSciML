@@ -184,7 +184,6 @@ export TestTNNProfileAnalysis__System
   var"maxiters"::Int = 0
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
-  # 
   # Data-driven harness for `TNNModel`: one drive profile of the Paderborn PMSM
   # temperature dataset ("Electric Motor Temperature" on Kaggle) feeds the model.
   # The default `data_file` is `profile_id = 17`, the training profile; the

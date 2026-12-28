@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    TestTNNModel(; name, __overrides)
 
-
 Test harness for the full `TNNModel` driven with constant inputs.
 
 With small random weights (the default `scaled_kaiming(1e-8)` init in the Lux

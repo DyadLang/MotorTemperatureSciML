@@ -1,0 +1,113 @@
+"""
+Computes the heat loss in each motor part with ordinary formulas.
+
+It has the same ports as `PowerLossNet`, so either one fits the thermal model.
+
+- Winding: copper loss, current squared, rising with winding temperature, plus
+  an extra AC part that grows with speed squared.
+- Yoke and tooth: iron loss, one part with voltage squared (eddy currents) and
+  one part with speed (hysteresis).
+- Magnet: eddy-current loss, with speed squared, with and without load current.
+
+Fitted values are stored as logarithms, so a loss can never become negative.
+"""
+component SimpleLosses
+  "Number of operating conditions"
+  structural parameter n_x::Integer = 10
+  "Number of temperatures"
+  structural parameter n_T::Integer = 4
+  "Number of outputs"
+  structural parameter n_out::Integer = 4
+  "Maximum temperature used for normalization [degC]"
+  structural parameter MAX_TEMP::Real = 200.0
+  "Normalized operating conditions (Normalizer.out ordering)"
+  x = [RealInput() for i in 1:n_x] {^x}
+  "Normalized temperatures (ThermalDynamics.T ordering)"
+  T = [RealInput() for i in 1:n_T] {^T}
+  "Losses: permanent magnet, stator yoke, stator tooth, stator winding"
+  out = [RealOutput() for j in 1:n_out] {^out}
+  "Temperature coefficient of copper resistance [1/K], from tables, not fitted"
+  parameter alpha_cu::Real = 0.00393
+  "Log of the loss factors: magnet speed, magnet load, yoke eddy, yoke hysteresis, tooth eddy, tooth hysteresis, copper DC, copper AC"
+  parameter k::Real[8] = fill(-3.0, 8)
+relations
+  out[1] = exp(k[1]) * x[4] ^ 2 + exp(k[2]) * x[4] ^ 2 * x[9] ^ 2
+  out[2] = exp(k[3]) * x[10] ^ 2 + exp(k[4]) * abs(x[4])
+  out[3] = exp(k[5]) * x[10] ^ 2 + exp(k[6]) * abs(x[4])
+  out[4] = exp(k[7]) * x[9] ^ 2 * (1 + alpha_cu * (MAX_TEMP * T[4] - 20.0)) + exp(k[8]) * x[4] ^ 2 * x[9] ^ 2
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://MotorTemperatureSciML/SimpleLosses.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -60, "layer": "icon", "attrs": {}}]
+  },
+  "_links": {
+    "x": {
+      "Dyad": {
+        "placement": {
+          "icon": {
+            "iconName": "default",
+            "x1": -27.5,
+            "y1": 372.5,
+            "x2": 27.5,
+            "y2": 427.5,
+            "show": 1
+          },
+          "diagram": {
+            "iconName": "default",
+            "x1": 88.0,
+            "y1": 338.0,
+            "x2": 112.0,
+            "y2": 362.0,
+            "show": 1
+          }
+        }
+      }
+    },
+    "T": {
+      "Dyad": {
+        "placement": {
+          "icon": {
+            "iconName": "default",
+            "x1": 472.5,
+            "y1": 972.5,
+            "x2": 527.5,
+            "y2": 1027.5,
+            "show": 1,
+            "rot": 270
+          },
+          "diagram": {
+            "iconName": "default",
+            "x1": 88.0,
+            "y1": 538.0,
+            "x2": 112.0,
+            "y2": 562.0,
+            "show": 1
+          }
+        }
+      }
+    },
+    "out": {
+      "Dyad": {
+        "placement": {
+          "icon": {
+            "iconName": "default",
+            "x1": 972.5,
+            "y1": 372.5,
+            "x2": 1027.5,
+            "y2": 427.5,
+            "show": 1
+          },
+          "diagram": {
+            "iconName": "default",
+            "x1": 918.0,
+            "y1": 438.0,
+            "x2": 942.0,
+            "y2": 462.0,
+            "show": 1
+          }
+        }
+      }
+    }
+  }
+}
+end

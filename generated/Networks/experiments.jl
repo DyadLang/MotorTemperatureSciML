@@ -11,3 +11,5 @@ end
 
 include("ConductanceNet_experiment.jl")
 include("PowerLossNet_experiment.jl")
+include("SimpleConductances_experiment.jl")
+include("SimpleLosses_experiment.jl")

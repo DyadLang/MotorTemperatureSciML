@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <title>Ordinary heat paths</title>
+  <rect x="4" y="4" width="992" height="992" fill="#fff" stroke="#008a19" stroke-width="8"/>
+  <path d="M150 270 H290 l35 -55 l70 110 l70 -110 l70 110 l70 -110 l35 55 H850" fill="none" stroke="#334155" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150" cy="270" r="34" fill="#e99535" stroke="#334155" stroke-width="12"/>
+  <circle cx="850" cy="270" r="34" fill="#087fa3" stroke="#334155" stroke-width="12"/>
+  <path d="M150 500 H290 l35 -55 l70 110 l70 -110 l70 110 l70 -110 l35 55 H850" fill="none" stroke="#334155" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150" cy="500" r="34" fill="#e99535" stroke="#334155" stroke-width="12"/>
+  <circle cx="850" cy="500" r="34" fill="#087fa3" stroke="#334155" stroke-width="12"/>
+  <path d="M150 730 H290 l35 -55 l70 110 l70 -110 l70 110 l70 -110 l35 55 H850" fill="none" stroke="#334155" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150" cy="730" r="34" fill="#e99535" stroke="#334155" stroke-width="12"/>
+  <circle cx="850" cy="730" r="34" fill="#087fa3" stroke="#334155" stroke-width="12"/>
+</svg>

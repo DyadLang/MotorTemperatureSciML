@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    ThermalDynamics(; name, n_states, n_conds, T_init, __overrides)
 
-
 Thermal dynamics block for the TNN.
 
 Integrates 4 temperature states using a lumped-parameter thermal network ODE:

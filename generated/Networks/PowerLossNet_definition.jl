@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    PowerLossNet(; name, n_x, n_T, n_in, n_hidden, n_out, __overrides)
 
-
 Power-loss sub-network for the Thermal Neural Network (TNN).
 
 Maps a 14-element input vector — 10 normalised operating conditions (`x`, in

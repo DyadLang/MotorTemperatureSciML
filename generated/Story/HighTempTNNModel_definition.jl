@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    HighTempTNNModel(; name, MAX_TEMP, __overrides)
 
-
 `TNNModel` for a machine rated to 250 °C: the same normaliser, conductance and
 power-loss blocks, with the de-normalisation ceiling raised from the 200 °C the
 Paderborn dataset is scaled to.

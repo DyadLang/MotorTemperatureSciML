@@ -9,4 +9,5 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "Models",
 end
 
 
+include("SimpleThermalModel_experiment.jl")
 include("TNNModel_experiment.jl")

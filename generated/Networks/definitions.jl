@@ -200,3 +200,5 @@ end
 
 include("ConductanceNet_definition.jl")
 include("PowerLossNet_definition.jl")
+include("SimpleConductances_definition.jl")
+include("SimpleLosses_definition.jl")

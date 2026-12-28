@@ -1,0 +1,38 @@
+"""
+Drives `TestTNNProfile` with measured duty cycle 36.
+
+The measured temperatures must equal the first and last rows of the data file. The model
+uses its default values here, so it starts at 30 °C. The `Cycle36` analyses load a fit.
+"""
+test component DutyCycle36
+  extends MotorTemperatureSciML.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciML/data/profile_36.parquet")
+relations
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://MotorTemperatureSciML/DutyCycle36.svg"},
+    "tests": {
+      "run": {
+        "stop": 11304.0,
+        "solver": "Auto",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {
+          "T_pm_meas": 0.01,
+          "T_sw_meas": 0.01,
+          "model.T_pm": 0.01,
+          "model.T_stator_winding": 0.01
+        },
+        "expect": {
+          "initial": {
+            "T_pm_meas": 21.397,
+            "T_sw_meas": 19.517,
+            "model.T_pm": 30.0,
+            "model.T_stator_winding": 30.0
+          },
+          "final": {"T_pm_meas": 46.293, "T_sw_meas": 52.632}
+        }
+      }
+    }
+  }
+}
+end

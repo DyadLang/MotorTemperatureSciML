@@ -1,0 +1,6 @@
+"Checks duty cycle 71 with the formula model, fitted to the same five measured cycles."
+analysis Cycle71Formulas
+  extends MotorTemperatureSciML.PartialDutyCycleCheckAnalysis(calibration = "dyad://MotorTemperatureSciML/data/fit_five_cycles_formulas.csv", conditions = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv")
+  model = DutyCycle71Formulas()
+relations
+end
