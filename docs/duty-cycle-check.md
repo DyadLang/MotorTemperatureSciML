@@ -48,6 +48,12 @@ cycle are in `assets/data/test_scores_*.csv`.
 - The formulas do as well as the networks on this motor, and fit in minutes. The networks help when
   the form of a loss or a heat path is not known.
 
+![Predicted winding temperature of two test cycles](../assets/duty_cycle_pair.gif)
+
+The animation shows cycle 63 and cycle 73 until the peak of cycle 73. That winding is above 120 °C
+for about 3 minutes. Peaks, predicted and measured: 101 and 105 °C (cycle 63), 129 and 132 °C
+(cycle 73).
+
 ## Limits
 
 - One motor with its cooling. A different motor needs new measurements and a new fit.

@@ -138,6 +138,11 @@ replaces its previous outputs. The committed data and README plots remain intact
 
 ## Duty cycle check
 
+Two of the 54 test cycles, on the same motor. The model predicts that only one of them
+makes the winding too hot, and the measurements agree:
+
+![Predicted winding temperature of two test cycles](assets/duty_cycle_pair.gif)
+
 Run the analysis `DutyCycles.DutyCycleApp` in Dyad Studio, or from Julia:
 
 ```julia
@@ -161,6 +166,7 @@ Results on the 54 test cycles, which were not used for the fit or the decision r
 
 With the neural network, 33 cycles get a clear answer and none of these is wrong. The
 other 21 need a bench test. On this motor, simple formulas do as well as the networks.
+[Diagram of the formula model](assets/formula_schematic.png).
 
 **Limits:** one motor and its cooling, measured currents and voltages as inputs, and
 measured starting temperatures. A different motor needs new data and a new fit. The
