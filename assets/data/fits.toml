@@ -1,0 +1,10 @@
+# Which measured cycles each fit used, and which cycles each conditions file describes.
+# PartialDutyCycleCheckAnalysis stops if the two do not match. Keys are SHA-256 checksums.
+[fits]
+300c3a82df8081de0d4f262898f9e37c6b6603d730b8be9663b8eed27742ab8f = [79]  # fit_one_cycle.csv
+f622d74ea8f6e61fab76bddae86e77a2c61ca86df5bebe3d2442cf7edfce4ec9 = [79, 20, 27, 65, 75]  # fit_five_cycles.csv
+a22143681c3aed1e5b6bb5ff24d41a67abdc9037cf9e10c716263c839428f576 = [79, 20, 27, 65, 75]  # fit_five_cycles_formulas.csv
+
+[conditions]
+173d9e19d353a034cef746b2e86b654b983b91c97b43ecf5da5a21a40dbccbe7 = [79]  # conditions_one_cycle.csv
+faeaa6a9f0962ef4f3b04ea8c7e78377ca2341c477407f849313afe7c78a8004 = [79, 20, 27, 65, 75]  # conditions_five_cycles.csv

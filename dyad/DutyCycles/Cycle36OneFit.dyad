@@ -1,0 +1,6 @@
+"Checks duty cycle 36 with the model fitted to one measured cycle (79)."
+analysis Cycle36OneFit
+  extends MotorTemperatureSciML.PartialDutyCycleCheckAnalysis(calibration = "dyad://MotorTemperatureSciML/data/fit_one_cycle.csv", conditions = "dyad://MotorTemperatureSciML/data/conditions_one_cycle.csv")
+  model = DutyCycle36()
+relations
+end

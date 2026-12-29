@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    ConductanceNet(; name, n_x, n_T, n_in, n_out, __overrides)
 
-
 Conductance sub-network for the Thermal Neural Network (TNN).
 
 Maps a 14-element input vector — 10 normalised operating conditions (`x`, in

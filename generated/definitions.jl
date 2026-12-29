@@ -204,5 +204,7 @@ end
 
 
 include("FastVectorInterpolation_definition.jl")
+include("PartialDutyCycleAppAnalysis_definition.jl")
+include("PartialDutyCycleCheckAnalysis_definition.jl")
 include("TNNFreeRunAnalysis_definition.jl")
 include("TNNTrainingAnalysis_definition.jl")

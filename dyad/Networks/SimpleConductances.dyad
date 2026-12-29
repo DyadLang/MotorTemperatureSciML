@@ -1,0 +1,110 @@
+"""
+Computes the strength of each heat path with ordinary formulas.
+
+It has the same ports as `ConductanceNet`, so either one fits the thermal model.
+
+Every path has one fitted strength. The five paths that touch the rotating
+magnets also grow with speed, because the air gap is stirred. Fitted values are
+stored as logarithms, so a strength can never become negative.
+"""
+component SimpleConductances
+  "Number of operating conditions"
+  structural parameter n_x::Integer = 10
+  "Number of temperatures"
+  structural parameter n_T::Integer = 4
+  "Number of outputs"
+  structural parameter n_out::Integer = 15
+  "Normalized operating conditions (Normalizer.out ordering)"
+  x = [RealInput() for i in 1:n_x] {^x}
+  "Normalized temperatures; this block does not use them"
+  T = [RealInput() for i in 1:n_T] {^T}
+  "Heat-path strengths, in ThermalDynamics.conducts order"
+  out = [RealOutput() for j in 1:n_out] {^out}
+  "Log of the strength of each path at standstill"
+  parameter g::Real[14] = fill(-2.5, 14)
+  "Log of the extra strength of the five magnet paths at full speed"
+  parameter g_speed::Real[5] = fill(-3.0, 5)
+relations
+  for j in 1:5
+    out[j] = exp(g[j]) + exp(g_speed[j]) * abs(x[4])
+  end
+  for j in 6:14
+    out[j] = exp(g[j])
+  end
+  out[15] = 0.0
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://MotorTemperatureSciML/SimpleConductances.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -130, "layer": "icon", "attrs": {}}]
+  },
+  "_links": {
+    "x": {
+      "Dyad": {
+        "placement": {
+          "icon": {
+            "iconName": "default",
+            "x1": -27.5,
+            "y1": 372.5,
+            "x2": 27.5,
+            "y2": 427.5,
+            "show": 1
+          },
+          "diagram": {
+            "iconName": "default",
+            "x1": 88.0,
+            "y1": 338.0,
+            "x2": 112.0,
+            "y2": 362.0,
+            "show": 1
+          }
+        }
+      }
+    },
+    "T": {
+      "Dyad": {
+        "placement": {
+          "icon": {
+            "iconName": "default",
+            "x1": 472.5,
+            "y1": 972.5,
+            "x2": 527.5,
+            "y2": 1027.5,
+            "show": 1,
+            "rot": 270
+          },
+          "diagram": {
+            "iconName": "default",
+            "x1": 88.0,
+            "y1": 538.0,
+            "x2": 112.0,
+            "y2": 562.0,
+            "show": 1
+          }
+        }
+      }
+    },
+    "out": {
+      "Dyad": {
+        "placement": {
+          "icon": {
+            "iconName": "default",
+            "x1": 972.5,
+            "y1": 372.5,
+            "x2": 1027.5,
+            "y2": 427.5,
+            "show": 1
+          },
+          "diagram": {
+            "iconName": "default",
+            "x1": 918.0,
+            "y1": 438.0,
+            "x2": 942.0,
+            "y2": 462.0,
+            "show": 1
+          }
+        }
+      }
+    }
+  }
+}
+end

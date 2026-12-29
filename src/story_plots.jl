@@ -189,3 +189,23 @@ function continuity_figure(sol::TNNTrainingAnalysisSolution)
         fig
     end
 end
+
+# Winding and magnet temperature of one duty cycle, with their limits.
+function duty_cycle_figure(sol)
+    (; run, spec) = sol
+    with_theme(story_theme()) do
+        fig = Figure(size = (1100, 620))
+        table = verdict_table(sol)
+        story_title!(fig, "Verdict: $(last(table.verdict))  ·  $(round(sol.outside; digits = 1)) % of the time outside the fitted conditions")
+        for (k, (i, limit)) in enumerate(((4, spec.winding_limit), (1, spec.magnet_limit)))
+            ax = Axis(fig[1, k]; title = "$(CHANNEL_LABELS[i])  ·  predicted peak $(table.predicted_peak_C[k]) °C",
+                xlabel = "Time (h)", ylabel = "Temperature (°C)")
+            lines!(ax, run.t ./ 3600, run.measured[i, :]; color = C_MEASURED)
+            lines!(ax, run.t ./ 3600, run.predicted[i, :]; color = C_DYAD)
+            hlines!(ax, [limit]; color = C_INK2, linestyle = :dash, linewidth = 1.5)
+        end
+        Legend(fig[2, :], [LineElement(color = C_MEASURED), LineElement(color = C_DYAD), LineElement(color = C_INK2, linestyle = :dash)],
+            ["measured", "predicted", "limit"]; orientation = :horizontal, tellwidth = false)
+        fig
+    end
+end

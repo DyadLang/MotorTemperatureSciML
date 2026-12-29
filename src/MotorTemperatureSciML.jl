@@ -14,9 +14,12 @@ include("chains.jl")
 include("data.jl")
 # Story analyses must be defined before the generated code that derives from them.
 include("story_analyses.jl")
+include("duty_cycle.jl")
+include("app/spec.jl")
 include("story_plots.jl")
 include("../generated/module.jl")
 # Needs the generated `Models.Tests.TestTNNProfile`.
 include("profiles.jl")
+include("app/app.jl")
 
 end # module MotorTemperatureSciML

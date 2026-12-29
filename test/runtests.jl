@@ -12,6 +12,9 @@ include("output_paths.jl")
 include("training_schedule.jl")
 include("training_initialization.jl")
 include("learning_rate.jl")
+include("duty_cycle.jl")
+include("duty_cycle_app.jl")
+include("test_scores.jl")
 
 @testset "TNN training-profile transient analysis" begin
     # Solves the first ~37 min of the training profile (Paderborn profile 17)

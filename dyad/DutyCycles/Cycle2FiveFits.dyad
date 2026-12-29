@@ -1,0 +1,6 @@
+"Checks duty cycle 2, long high torque near standstill, with the five-cycle fit."
+analysis Cycle2FiveFits
+  extends MotorTemperatureSciML.PartialDutyCycleCheckAnalysis(calibration = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv", conditions = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv")
+  model = DutyCycle2()
+relations
+end

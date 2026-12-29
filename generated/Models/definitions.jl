@@ -198,4 +198,5 @@ component.
 end
 
 
+include("SimpleThermalModel_definition.jl")
 include("TNNModel_definition.jl")

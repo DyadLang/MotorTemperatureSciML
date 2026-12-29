@@ -140,7 +140,6 @@ export A2_TrainTNNQuick__System
   var"results_path"::String = "dyad://MotorTemperatureSciML/story/calibrated_params.csv"
   var"abstol"::Float64 = 0.000001
   var"reltol"::Float64 = 0.000001
-  # 
   # Data-driven harness for `TNNModel`: one drive profile of the Paderborn PMSM
   # temperature dataset ("Electric Motor Temperature" on Kaggle) feeds the model.
   # The default `data_file` is `profile_id = 17`, the training profile; the

@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    TestTNNProfile(; name, data_file, ds_inputs, ds_meas, __overrides)
 
-
 Data-driven harness for `TNNModel`: one drive profile of the Paderborn PMSM
 temperature dataset ("Electric Motor Temperature" on Kaggle) feeds the model.
 The default `data_file` is `profile_id = 17`, the training profile; the

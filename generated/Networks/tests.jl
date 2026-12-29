@@ -18,5 +18,7 @@ end
 @testset "`MotorTemperatureSciML.Networks`" begin
 include("ConductanceNet_test.jl")
 include("PowerLossNet_test.jl")
+include("SimpleConductances_test.jl")
+include("SimpleLosses_test.jl")
 end
 include("Tests/tests.jl")

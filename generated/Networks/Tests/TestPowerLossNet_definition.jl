@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    TestPowerLossNet(; name, __overrides)
 
-
 Smoke test for `PowerLossNet`: drive with constant `0.5` inputs and confirm the
 analysis solves.
 """

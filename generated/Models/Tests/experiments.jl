@@ -9,5 +9,6 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname |> Base.dirname, "
 end
 
 
+include("TestSimpleProfile_experiment.jl")
 include("TestTNNModel_experiment.jl")
 include("TestTNNProfile_experiment.jl")

@@ -1,0 +1,6 @@
+"Runs `TestSimpleProfile` over the first 37 minutes of its duty cycle."
+analysis TestSimpleProfileTransient
+  extends TransientAnalysis(stop = 2201.0)
+  model = TestSimpleProfile()
+relations
+end

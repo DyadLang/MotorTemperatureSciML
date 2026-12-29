@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    TestConductanceNet(; name, __overrides)
 
-
 Smoke test for `ConductanceNet`: drive with constant `0.5` inputs and confirm the
 analysis solves.
 """

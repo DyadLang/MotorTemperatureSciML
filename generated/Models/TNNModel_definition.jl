@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    TNNModel(; name, MAX_TEMP, __overrides)
 
-
 Top-level Thermal Neural Network (TNN) model for electric-drive temperature estimation.
 
 Wires together `Normalizer`, `ConductanceNet`, `PowerLossNet`, `CapacitanceBlock`

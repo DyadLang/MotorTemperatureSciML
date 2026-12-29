@@ -200,6 +200,8 @@ component.
 end
 
 
+include("TestSimpleProfileTransient_definition.jl")
+include("TestSimpleProfile_definition.jl")
 include("TestTNNModelAnalysis_definition.jl")
 include("TestTNNModel_definition.jl")
 include("TestTNNProfileAnalysis_definition.jl")

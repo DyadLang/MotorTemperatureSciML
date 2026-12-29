@@ -16,6 +16,7 @@ end
 
 
 @testset "`MotorTemperatureSciML.Models.Tests`" begin
+include("TestSimpleProfile_test.jl")
 include("TestTNNModel_test.jl")
 include("TestTNNProfile_test.jl")
 end

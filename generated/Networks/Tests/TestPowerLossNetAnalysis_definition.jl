@@ -184,7 +184,6 @@ export TestPowerLossNetAnalysis__System
   var"maxiters"::Int = 0
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
-  # 
   # Smoke test for `PowerLossNet`: drive with constant `0.5` inputs and confirm the
   # analysis solves.
   var"model"::Union{Nothing, System} = MotorTemperatureSciML.Networks.Tests.TestPowerLossNet(; name=:TestPowerLossNet)

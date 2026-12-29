@@ -127,8 +127,14 @@ end
 """The `build_experiment` keywords an analysis spec carries."""
 experiment_kwargs(spec) = (; overrides = spec.overrides, abstol = spec.abstol, reltol = spec.reltol)
 
-# Two network weight vectors (225 + 308) and the four log-capacitances.
+# The thermal model decides what is fitted. TNN: two network weight vectors
+# (225 + 308) and the four log-capacitances. Formula model: its 31 coefficients.
 function build_search_space(sys)
+    if !hasproperty(sys.model, :cond_net)
+        bounded(p) = p => (fill(-12.0, length(p)), fill(3.0, length(p)))
+        (; conductances, losses, cap_block) = sys.model
+        return [bounded(conductances.g), bounded(conductances.g_speed), bounded(losses.k), bounded(cap_block.caps)]
+    end
     open_bounds(p) = (fill(-Inf, length(p)), fill(Inf, length(p)))
     caps = sys.model.cap_block.caps
     return [
