@@ -138,6 +138,8 @@ replaces its previous outputs. The committed data and README plots remain intact
 
 ## Duty cycle check
 
+For a tour first, download the [slides](docs/duty-cycle-deck.html) and open them in a browser.
+
 Two of the 54 test cycles, on the same motor. The model predicts that only one of them
 makes the winding too hot, and the measurements agree:
 
