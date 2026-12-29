@@ -54,6 +54,34 @@ The animation shows cycle 63 and cycle 73 until the peak of cycle 73. That windi
 for about 3 minutes. Peaks, predicted and measured: 101 and 105 °C (cycle 63), 129 and 132 °C
 (cycle 73).
 
+## The four wrong predictions
+
+This review was done after the final score, with the saved results of the five-cycle network.
+
+| Cycle | Predicted peak | Measured peak | Time above 120 °C | Error |
+|---|---|---|---|---|
+| 43 | 118.0 °C | 122.1 °C | 55 s | missed |
+| 70 | 117.8 °C | 120.6 °C | 8.5 s | missed |
+| 80 | 118.6 °C | 121.1 °C | 17 s | missed |
+| 30 | 120.9 °C | 114.3 °C | 0 s | false alarm |
+
+**The three missed cycles** go above the limit for less than one minute, and the predicted peak is
+2.5 to 4.1 °C too low. The model has peak errors of up to 3.6 °C in its own training cycles, so more
+training time on the same data is not a likely correction. Possible causes, not proven: the model has
+one temperature for the full winding, and the fit uses the mean error of a full cycle, so a peak of a
+few seconds has almost no effect.
+
+**The false alarm** occurs at high torque and low speed. In the ten test cycles with their peak in this
+range (more than 150 Nm, less than 1500 rpm), the mean peak error is 7.7 °C. In the other 44 it is
+2.0 °C. The formula model has 4.1 °C in this range. The limits of the range were selected after the
+results were known. Only 37 minutes of the 23 hours of training data are at more than 150 Nm and less
+than 1100 rpm. Training cycles in this range are the most likely correction, but this is not tested.
+
+**More cycles in general did not help the formula model.** Two fits added five rule-selection cycles
+each to the five training cycles, and were scored on the other five. The mean peak error of the winding
+was 2.2 °C with five cycles and 2.4 °C with ten. This test was not done with the networks. To repeat it,
+set `FIT_CYCLES`, for example `FIT_CYCLES=79,20,27,65,75,2,6,36,47,71`, and use `scripts/fit_five.jl`.
+
 ## Limits
 
 - One motor with its cooling. A different motor needs new measurements and a new fit.
