@@ -1,5 +1,5 @@
 @testset "Shooting states start on the measured training trajectory" begin
-    M = MotorTemperatureSciML
+    M = MotorTemperatureSciMLDemo
     D = M.DyadModelOptimizer
     sys = M.simplify_model(M.Models.Tests.TestTNNProfile(; name = :training_profile))
     experiment = M.build_experiment(sys; tspan = (0.0, 7200.0), name = "initialization_test")

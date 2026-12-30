@@ -5,7 +5,7 @@
 
 
 using DyadInterface
-using MotorTemperatureSciML: AbstractTNNTrainingAnalysisSpec, TNNTrainingAnalysisSpec
+using MotorTemperatureSciMLDemo: AbstractTNNTrainingAnalysisSpec, TNNTrainingAnalysisSpec
 @kwdef struct TNNTrainingAnalysis__Spec <: AbstractTNNTrainingAnalysisSpec
   name::Symbol = :TNNTrainingAnalysis
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()

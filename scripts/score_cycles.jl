@@ -9,7 +9,7 @@ include("common.jl")
 using DyadInterface: symbolic_container
 using SciMLBase: successful_retcode
 using Statistics, Printf, TOML, SHA
-const M = MotorTemperatureSciML
+const M = MotorTemperatureSciMLDemo
 kind, params, conds, indir, outdir = ARGS[1:5]; ids = parse.(Int, ARGS[6:end])
 const SPLIT = read(joinpath(DATA_DIR, "split.json"), String)
 group(k) = parse.(Int, split(match(Regex("\"$k\":\\s*\\[([^\\]]*)\\]"), SPLIT)[1], ","))

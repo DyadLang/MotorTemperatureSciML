@@ -47,7 +47,7 @@ equations that turn the system into a DAE — precomputing them avoids that.
  * `u_s_raw` - This connector represents a real signal as an input to a component ([`RealInput`](@ref))
  * `out` - This connector represents a real signal as an output from a component ([`RealOutput`](@ref))
 """
-@component function Normalizer(; name = nothing, var"MAX_TEMP"=Float64(200.0), var"max_abs_u_q"=MotorTemperatureSciML.REFERENCE_MAX_ABS.u_q, var"max_abs_u_d"=MotorTemperatureSciML.REFERENCE_MAX_ABS.u_d, var"max_abs_motor_speed"=MotorTemperatureSciML.REFERENCE_MAX_ABS.motor_speed, var"max_abs_i_d"=MotorTemperatureSciML.REFERENCE_MAX_ABS.i_d, var"max_abs_i_q"=MotorTemperatureSciML.REFERENCE_MAX_ABS.i_q, var"max_abs_torque"=MotorTemperatureSciML.REFERENCE_MAX_ABS.torque, __overrides = Dict{String, Any}())
+@component function Normalizer(; name = nothing, var"MAX_TEMP"=Float64(200.0), var"max_abs_u_q"=MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.u_q, var"max_abs_u_d"=MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.u_d, var"max_abs_motor_speed"=MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.motor_speed, var"max_abs_i_d"=MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.i_d, var"max_abs_i_q"=MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.i_q, var"max_abs_torque"=MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.torque, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:

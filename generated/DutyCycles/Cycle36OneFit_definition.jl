@@ -5,8 +5,8 @@
 
 
 using DyadInterface
-using MotorTemperatureSciML: AbstractPartialDutyCycleCheckAnalysisSpec, PartialDutyCycleCheckAnalysisSpec
-@component function Cycle36OneFit__System(; name = nothing, var"calibration"="dyad://MotorTemperatureSciML/data/fit_one_cycle.csv", var"conditions"="dyad://MotorTemperatureSciML/data/conditions_one_cycle.csv", var"winding_limit"=120.0, var"magnet_limit"=90.0, var"winding_allowance"=8.0, var"magnet_allowance"=5.0, var"max_outside"=5.0, var"abstol"=0.000001, var"reltol"=0.000001, __overrides = Dict{String, Any}())
+using MotorTemperatureSciMLDemo: AbstractPartialDutyCycleCheckAnalysisSpec, PartialDutyCycleCheckAnalysisSpec
+@component function Cycle36OneFit__System(; name = nothing, var"calibration"="dyad://MotorTemperatureSciMLDemo/data/fit_one_cycle.csv", var"conditions"="dyad://MotorTemperatureSciMLDemo/data/conditions_one_cycle.csv", var"winding_limit"=120.0, var"magnet_limit"=90.0, var"winding_allowance"=8.0, var"magnet_allowance"=5.0, var"max_outside"=5.0, var"abstol"=0.000001, var"reltol"=0.000001, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -88,9 +88,9 @@ using MotorTemperatureSciML: AbstractPartialDutyCycleCheckAnalysisSpec, PartialD
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type MotorTemperatureSciML.DutyCycles.DutyCycle36
+  # Subcomponent model of type MotorTemperatureSciMLDemo.DutyCycles.DutyCycle36
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.DutyCycles.DutyCycle36(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = MotorTemperatureSciMLDemo.DutyCycles.DutyCycle36(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -113,9 +113,9 @@ export Cycle36OneFit__System
   name::Symbol = :Cycle36OneFit
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
   # Calibrated parameters CSV (dyad:// URI or path)
-  var"calibration"::String = "dyad://MotorTemperatureSciML/data/fit_one_cycle.csv"
+  var"calibration"::String = "dyad://MotorTemperatureSciMLDemo/data/fit_one_cycle.csv"
   # Time spent per torque and speed cell in the fitted cycles, CSV (dyad:// URI or path)
-  var"conditions"::String = "dyad://MotorTemperatureSciML/data/conditions_one_cycle.csv"
+  var"conditions"::String = "dyad://MotorTemperatureSciMLDemo/data/conditions_one_cycle.csv"
   # Winding temperature limit [degC]
   var"winding_limit"::Float64 = 120.0
   # Magnet temperature limit [degC]
@@ -134,7 +134,7 @@ export Cycle36OneFit__System
   # 
   # The measured temperatures must equal the first and last rows of the data file. The model
   # uses its default values here, so it starts at 30 °C. The `Cycle36` analyses load a fit.
-  var"model"::Union{Nothing, System} = MotorTemperatureSciML.DutyCycles.DutyCycle36(; name=:DutyCycle36)
+  var"model"::Union{Nothing, System} = MotorTemperatureSciMLDemo.DutyCycles.DutyCycle36(; name=:DutyCycle36)
   __system::System = Cycle36OneFit__System(; name, var"calibration"=var"calibration", var"conditions"=var"conditions", var"winding_limit"=var"winding_limit", var"magnet_limit"=var"magnet_limit", var"winding_allowance"=var"winding_allowance", var"magnet_allowance"=var"magnet_allowance", var"max_outside"=var"max_outside", var"abstol"=var"abstol", var"reltol"=var"reltol")
 end
 

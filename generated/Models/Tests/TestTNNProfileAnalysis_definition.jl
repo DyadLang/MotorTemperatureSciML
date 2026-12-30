@@ -124,9 +124,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type MotorTemperatureSciML.Models.Tests.TestTNNProfile
+  # Subcomponent model of type MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -190,11 +190,11 @@ export TestTNNProfileAnalysis__System
   # validation script re-instantiates this harness with the held-out profiles
   # (60, 62, 74) by overriding `data_file`.
   # 
-  # Two `MotorTemperatureSciML.FastVectorInterpolation` instances feed the 10
+  # Two `MotorTemperatureSciMLDemo.FastVectorInterpolation` instances feed the 10
   # time-varying operating-condition inputs and the 4 measured temperatures into
   # the model — one shared time search per RHS call, no FunctionWrapper boxing on
   # the parameter slot.
-  var"model"::Union{Nothing, System} = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
+  var"model"::Union{Nothing, System} = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
   __system::System = TestTNNProfileAnalysis__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 

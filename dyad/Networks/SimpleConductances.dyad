@@ -34,7 +34,7 @@ relations
   out[15] = 0.0
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/SimpleConductances.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/SimpleConductances.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -130, "layer": "icon", "attrs": {}}]
   },
   "_links": {

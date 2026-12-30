@@ -13,7 +13,7 @@ The default `data_file` is `profile_id = 17`, the training profile; the
 validation script re-instantiates this harness with the held-out profiles
 (60, 62, 74) by overriding `data_file`.
 
-Two `MotorTemperatureSciML.FastVectorInterpolation` instances feed the 10
+Two `MotorTemperatureSciMLDemo.FastVectorInterpolation` instances feed the 10
 time-varying operating-condition inputs and the 4 measured temperatures into
 the model — one shared time search per RHS call, no FunctionWrapper boxing on
 the parameter slot.
@@ -35,7 +35,7 @@ the parameter slot.
 | `T_st_meas`         |                          | --  |
 | `T_sw_meas`         |                          | --  |
 """
-@component function TestTNNProfile(; name = nothing, var"data_file"="dyad://MotorTemperatureSciML/data/profile_17.parquet", var"ds_inputs"=nothing, var"ds_meas"=nothing, __overrides = Dict{String, Any}())
+@component function TestTNNProfile(; name = nothing, var"data_file"="dyad://MotorTemperatureSciMLDemo/data/profile_17.parquet", var"ds_inputs"=nothing, var"ds_meas"=nothing, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -59,8 +59,8 @@ the parameter slot.
   haskey(__overrides, "ds_meas") && (ds_meas = pop!(__overrides, "ds_meas"))
 
   ### Deferred keyword defaults (defaults referencing other keyword arguments)
-  isnothing(ds_inputs) && (ds_inputs = DyadData.DyadTimeseries(MotorTemperatureSciML.profile_table(data_file); independent_var="time", dependent_vars=["u_q", "coolant", "u_d", "motor_speed", "i_d", "i_q", "ambient", "torque", "i_s", "u_s"]))
-  isnothing(ds_meas) && (ds_meas = DyadData.DyadTimeseries(MotorTemperatureSciML.profile_table(data_file); independent_var="time", dependent_vars=["pm", "stator_yoke", "stator_tooth", "stator_winding"]))
+  isnothing(ds_inputs) && (ds_inputs = DyadData.DyadTimeseries(MotorTemperatureSciMLDemo.profile_table(data_file); independent_var="time", dependent_vars=["u_q", "coolant", "u_d", "motor_speed", "i_d", "i_q", "ambient", "torque", "i_s", "u_s"]))
+  isnothing(ds_meas) && (ds_meas = DyadData.DyadTimeseries(MotorTemperatureSciMLDemo.profile_table(data_file); independent_var="time", dependent_vars=["pm", "stator_yoke", "stator_tooth", "stator_winding"]))
 
   ### Structural Parameters (functions)
 
@@ -104,21 +104,21 @@ the parameter slot.
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type MotorTemperatureSciML.Models.TNNModel
+  # Subcomponent model of type MotorTemperatureSciMLDemo.Models.TNNModel
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.TNNModel(; __overrides = __sub_model_overrides))
-  # Subcomponent interp_inputs of type MotorTemperatureSciML.FastVectorInterpolation
+  push!(__systems, @named model = MotorTemperatureSciMLDemo.Models.TNNModel(; __overrides = __sub_model_overrides))
+  # Subcomponent interp_inputs of type MotorTemperatureSciMLDemo.FastVectorInterpolation
   __sub_interp_inputs_overrides = __pop_subcomponent_overrides!(__overrides, "interp_inputs")
-  push!(__systems, @named interp_inputs = MotorTemperatureSciML.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_inputs, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=10, __symbol_overrides(__sub_interp_inputs_overrides)...))
-  # Subcomponent interp_meas of type MotorTemperatureSciML.FastVectorInterpolation
+  push!(__systems, @named interp_inputs = MotorTemperatureSciMLDemo.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_inputs, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=10, __symbol_overrides(__sub_interp_inputs_overrides)...))
+  # Subcomponent interp_meas of type MotorTemperatureSciMLDemo.FastVectorInterpolation
   __sub_interp_meas_overrides = __pop_subcomponent_overrides!(__overrides, "interp_meas")
-  push!(__systems, @named interp_meas = MotorTemperatureSciML.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_meas, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=4, __symbol_overrides(__sub_interp_meas_overrides)...))
-  # Subcomponent inputs of type MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux
+  push!(__systems, @named interp_meas = MotorTemperatureSciMLDemo.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_meas, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=4, __symbol_overrides(__sub_interp_meas_overrides)...))
+  # Subcomponent inputs of type MotorTemperatureSciMLDemo.SignalRouting.OperatingConditionsDemux
   __sub_inputs_overrides = __pop_subcomponent_overrides!(__overrides, "inputs")
-  push!(__systems, @named inputs = MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux(; __overrides = __sub_inputs_overrides))
-  # Subcomponent measurements of type MotorTemperatureSciML.SignalRouting.TemperatureDemux
+  push!(__systems, @named inputs = MotorTemperatureSciMLDemo.SignalRouting.OperatingConditionsDemux(; __overrides = __sub_inputs_overrides))
+  # Subcomponent measurements of type MotorTemperatureSciMLDemo.SignalRouting.TemperatureDemux
   __sub_measurements_overrides = __pop_subcomponent_overrides!(__overrides, "measurements")
-  push!(__systems, @named measurements = MotorTemperatureSciML.SignalRouting.TemperatureDemux(; __overrides = __sub_measurements_overrides))
+  push!(__systems, @named measurements = MotorTemperatureSciMLDemo.SignalRouting.TemperatureDemux(; __overrides = __sub_measurements_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

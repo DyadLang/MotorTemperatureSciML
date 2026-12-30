@@ -1,5 +1,5 @@
 @testset "Training schedule rejects ill-defined shooting problems" begin
-    M = MotorTemperatureSciML
+    M = MotorTemperatureSciMLDemo
     spec(; kwargs...) = M.TNNTrainingAnalysisSpec(; model = nothing, kwargs...)
     @test M.check_schedule(spec()) == 96
     for kwargs in ((; train_horizon = 0.0), (; window = -1.0),

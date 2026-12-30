@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  MotorTemperatureSciML.Models.Tests.TestSimpleProfile,
-  "run for MotorTemperatureSciML.Models.Tests.TestSimpleProfile";
+  MotorTemperatureSciMLDemo.Models.Tests.TestSimpleProfile,
+  "run for MotorTemperatureSciMLDemo.Models.Tests.TestSimpleProfile";
   case_name="run",
   component_stem="TestSimpleProfile",
   module_path=String["Models", "Tests"],

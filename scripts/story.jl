@@ -8,8 +8,8 @@
 # For the full-budget calibration behind the README results, run
 # scripts/train_stochastic_ms.jl.
 
-using MotorTemperatureSciML
-using MotorTemperatureSciML.Story
+using MotorTemperatureSciMLDemo
+using MotorTemperatureSciMLDemo.Story
 using DyadInterface: artifacts, AnalysisSolutionMetadata, ArtifactType
 using CairoMakie
 using CSV

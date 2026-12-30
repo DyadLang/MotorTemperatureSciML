@@ -282,7 +282,7 @@ per-segment initial states, in file order.
 function load_calibration(path)
     isfile(path) || error("Calibration not found: `$path`. Run a TNNTrainingAnalysis " *
                           "with `results_path` pointing here, or use the shipped " *
-                          "dyad://MotorTemperatureSciML/data/calibrated_params.csv.")
+                          "dyad://MotorTemperatureSciMLDemo/data/calibrated_params.csv.")
     df = CSV.read(path, DataFrame)
     is_stripe = startswith.(df.name, "u0_stripe")
     return (; x = df.value[.!is_stripe], x_full = df.value, names = df.name[.!is_stripe])

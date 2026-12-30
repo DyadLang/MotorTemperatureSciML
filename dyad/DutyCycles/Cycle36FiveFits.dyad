@@ -1,6 +1,6 @@
 "Checks duty cycle 36 with the model fitted to five measured cycles (79, 20, 27, 65, 75)."
 analysis Cycle36FiveFits
-  extends MotorTemperatureSciML.PartialDutyCycleCheckAnalysis(calibration = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv", conditions = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv")
+  extends MotorTemperatureSciMLDemo.PartialDutyCycleCheckAnalysis(calibration = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv", conditions = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv")
   model = DutyCycle36()
 relations
 end

@@ -1,4 +1,4 @@
-using MotorTemperatureSciML
+using MotorTemperatureSciMLDemo
 using Test
 using DyadInterface: symbolic_container
 using SciMLBase: successful_retcode
@@ -20,7 +20,7 @@ include("test_scores.jl")
     # Solves the first ~37 min of the training profile (Paderborn profile 17)
     # with the untrained (near-zero-init) networks; checks the model builds
     # through the Dyad pipeline and the dynamics stay physical.
-    result = MotorTemperatureSciML.Models.Tests.TestTNNProfileAnalysis()
+    result = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfileAnalysis()
     @test successful_retcode(result.sol)
 
     sys = symbolic_container(result)

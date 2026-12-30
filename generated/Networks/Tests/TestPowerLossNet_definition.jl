@@ -54,9 +54,9 @@ analysis solves.
   __constants = Any[]
 
   ### Components
-  # Subcomponent net of type MotorTemperatureSciML.Networks.PowerLossNet
+  # Subcomponent net of type MotorTemperatureSciMLDemo.Networks.PowerLossNet
   __sub_net_overrides = __pop_subcomponent_overrides!(__overrides, "net")
-  push!(__systems, @named net = MotorTemperatureSciML.Networks.PowerLossNet(; __overrides = __sub_net_overrides))
+  push!(__systems, @named net = MotorTemperatureSciMLDemo.Networks.PowerLossNet(; __overrides = __sub_net_overrides))
   # Subcomponent sources of type BlockComponents.Sources.Constant
   __sub_sources_overrides = __pop_subcomponent_overrides!(__overrides, "sources")
   sources = System[]

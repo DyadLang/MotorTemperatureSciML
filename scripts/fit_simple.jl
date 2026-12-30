@@ -5,7 +5,7 @@ using DyadInterface: symbolic_container
 using SciMLBase: successful_retcode
 using ADTypes, ForwardDiff, Random, Statistics
 const START = parse(Int, ARGS[1]); const OUT = joinpath(RUNS_DIR, "fit79_simple"); mkpath(OUT)
-const M = MotorTemperatureSciML
+const M = MotorTemperatureSciMLDemo
 h = M.Models.Tests.TestSimpleProfile(; name = :TestSimpleProfile, data_file = profile_uri(79))
 sys = symbolic_container(M.Models.Tests.TestSimpleProfileTransient(; model = h, stop = 1.0))
 ex = build_experiment(sys; tspan = (0.0, 14400.0), name = "profile_79_simple")

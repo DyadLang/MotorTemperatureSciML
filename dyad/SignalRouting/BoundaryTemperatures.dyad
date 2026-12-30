@@ -11,7 +11,7 @@ metadata {
     "labels": [
       {"label": "$(instance)", "x": 500, "y": -100, "layer": "icon"}
     ],
-    "icons": {"default": "dyad://MotorTemperatureSciML/BoundaryTemperatures.svg"}
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/BoundaryTemperatures.svg"}
   },
   "_links": {
     "u": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": -30.0, "y1": 475.0, "x2": 30.0, "y2": 525.0, "show": 1}}}},

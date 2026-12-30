@@ -1,5 +1,5 @@
 @testset "Mux/demux preserve channel ordering" begin
-    result = MotorTemperatureSciML.Models.Tests.TestTNNProfileAnalysis(stop = 10.0)
+    result = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfileAnalysis(stop = 10.0)
     @test successful_retcode(result.sol)
     sys = symbolic_container(result)
     # Check every channel against its source, not just the first temperature.

@@ -15,7 +15,7 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname |> Base.dirname, "
 end
 
 
-@testset "`MotorTemperatureSciML.Networks.Tests`" begin
+@testset "`MotorTemperatureSciMLDemo.Networks.Tests`" begin
 include("TestConductanceNet_test.jl")
 include("TestPowerLossNet_test.jl")
 end

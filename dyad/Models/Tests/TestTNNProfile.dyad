@@ -5,33 +5,33 @@ The default `data_file` is `profile_id = 17`, the training profile; the
 validation script re-instantiates this harness with the held-out profiles
 (60, 62, 74) by overriding `data_file`.
 
-Two `MotorTemperatureSciML.FastVectorInterpolation` instances feed the 10
+Two `MotorTemperatureSciMLDemo.FastVectorInterpolation` instances feed the 10
 time-varying operating-condition inputs and the 4 measured temperatures into
 the model — one shared time search per RHS call, no FunctionWrapper boxing on
 the parameter slot.
 """
 test component TestTNNProfile
-  model = MotorTemperatureSciML.Models.TNNModel() {^model}
+  model = MotorTemperatureSciMLDemo.Models.TNNModel() {^model}
 
   "Parquet file with the profile's inputs and measured temperatures (see scripts/prepare_data.jl)"
-  structural parameter data_file::String = "dyad://MotorTemperatureSciML/data/profile_17.parquet"
+  structural parameter data_file::String = "dyad://MotorTemperatureSciMLDemo/data/profile_17.parquet"
 
   # `profile_table` opens the Parquet file; drop it once DyadData reads Parquet natively.
-  structural parameter ds_inputs::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciML.profile_table(data_file), independent_var = "time", dependent_vars = ["u_q", "coolant", "u_d", "motor_speed", "i_d", "i_q", "ambient", "torque", "i_s", "u_s"])
-  structural parameter ds_meas::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciML.profile_table(data_file), independent_var = "time", dependent_vars = ["pm", "stator_yoke", "stator_tooth", "stator_winding"])
+  structural parameter ds_inputs::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciMLDemo.profile_table(data_file), independent_var = "time", dependent_vars = ["u_q", "coolant", "u_d", "motor_speed", "i_d", "i_q", "ambient", "torque", "i_s", "u_s"])
+  structural parameter ds_meas::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciMLDemo.profile_table(data_file), independent_var = "time", dependent_vars = ["pm", "stator_yoke", "stator_tooth", "stator_winding"])
 
   # Single multi-channel interpolator for all 10 input signals — one search
   # per `t`, vector return, `interpolator(t)[i]` CSE'd across the 10 reads.
   # See dyad/FastVectorInterpolation.dyad for why this beats stacked
   # `BlockComponents.Tables.Interpolation` instances under ForwardDiff.
-  interp_inputs = MotorTemperatureSciML.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_inputs, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 10) {^interp_inputs}
+  interp_inputs = MotorTemperatureSciMLDemo.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_inputs, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 10) {^interp_inputs}
 
   # Single multi-channel interpolator for the 4 measured temperatures.
   # Order: 1=pm, 2=stator_yoke, 3=stator_tooth, 4=stator_winding.
-  interp_meas = MotorTemperatureSciML.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_meas, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 4) {^interp_meas}
+  interp_meas = MotorTemperatureSciMLDemo.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_meas, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 4) {^interp_meas}
 
-  inputs = MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux() {^inputs}
-  measurements = MotorTemperatureSciML.SignalRouting.TemperatureDemux() {^measurements}
+  inputs = MotorTemperatureSciMLDemo.SignalRouting.OperatingConditionsDemux() {^inputs}
+  measurements = MotorTemperatureSciMLDemo.SignalRouting.TemperatureDemux() {^measurements}
   "Measured temperatures [degC], for plotting against the model outputs"
   variable T_pm_meas::Real
   variable T_sy_meas::Real

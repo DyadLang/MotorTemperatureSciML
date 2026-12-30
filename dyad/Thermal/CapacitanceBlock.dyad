@@ -19,7 +19,7 @@ metadata {
     "labels": [
       {"label": "$(instance)", "x": 500, "y": 1140, "layer": "icon", "attrs": {}}
     ],
-    "icons": {"default": "dyad://MotorTemperatureSciML/CapacitanceBlock.svg"}
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/CapacitanceBlock.svg"}
   },
   "_links": {
     "out": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": 472.5, "y1": -27.5, "x2": 527.5, "y2": 27.5, "show": 1, "rot": 270}}}}

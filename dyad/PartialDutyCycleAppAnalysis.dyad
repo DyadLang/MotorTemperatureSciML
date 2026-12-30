@@ -9,9 +9,9 @@ partial analysis PartialDutyCycleAppAnalysis
   "Measured duty cycles in the list, separated by commas"
   parameter cycles::String = "71, 47, 24, 51, 36, 2"
   "Fitted parameters CSV (dyad:// URI or path)"
-  parameter calibration::String = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv"
+  parameter calibration::String = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv"
   "Time spent per torque and speed cell in the fitted cycles, CSV (dyad:// URI or path)"
-  parameter conditions::String = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv"
+  parameter conditions::String = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv"
   "Port the page is served on, to this computer only"
   parameter port::Integer = 8323
 relations

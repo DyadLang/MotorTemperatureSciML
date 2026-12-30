@@ -13,9 +13,9 @@ partial analysis PartialDutyCycleCheckAnalysis
   extends Analysis
   model = EmptyComponent()
   "Calibrated parameters CSV (dyad:// URI or path)"
-  parameter calibration::String = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv"
+  parameter calibration::String = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv"
   "Time spent per torque and speed cell in the fitted cycles, CSV (dyad:// URI or path)"
-  parameter conditions::String = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv"
+  parameter conditions::String = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv"
   "Winding temperature limit [degC]"
   parameter winding_limit::Real = 120.0
   "Magnet temperature limit [degC]"

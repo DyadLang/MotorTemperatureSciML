@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  MotorTemperatureSciML.DutyCycles.DutyCycle2,
-  "run for MotorTemperatureSciML.DutyCycles.DutyCycle2";
+  MotorTemperatureSciMLDemo.DutyCycles.DutyCycle2,
+  "run for MotorTemperatureSciMLDemo.DutyCycles.DutyCycle2";
   case_name="run",
   component_stem="DutyCycle2",
   module_path=String["DutyCycles"],

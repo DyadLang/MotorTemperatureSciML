@@ -1,4 +1,4 @@
-name = "MotorTemperatureSciML"
+name = "MotorTemperatureSciMLDemo"
 uuid = "dd0403c6-d23b-4afb-87e8-f270b8eabc94"
 version = "0.1.0"
 authors = ["Sebastian Micluța-Câmpeanu <sebastian.mc@juliahub.com>"]

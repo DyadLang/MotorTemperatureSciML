@@ -127,7 +127,7 @@ save(joinpath(validation_paths.out_dir, "validation_residuals.png"), p2)
 n_junctions = N_SEGMENTS - 1
 g = zeros(4 * n_junctions)
 compute_residual(alg)(g, x_full, calibration_parameters(alg, invprob))
-G = MotorTemperatureSciML.temperature_channel_order(sys, reshape(g, 4, n_junctions)) .* MAX_TEMP
+G = MotorTemperatureSciMLDemo.temperature_channel_order(sys, reshape(g, 4, n_junctions)) .* MAX_TEMP
 
 p3 = Figure(size = (1000, 550))
 ax3 = Axis(p3[1, 1]; xlabel = "junction k", ylabel = "T_end[k] − T_0[k+1] [°C]",

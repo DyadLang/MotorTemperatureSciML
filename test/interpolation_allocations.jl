@@ -25,7 +25,7 @@ end
     # The earlier (n_channels, n_times) matrix layout allocated the result
     # vector, and the slope vector too, on every RHS call: 288 B/call for the
     # 4-channel interpolator and 433 B/call for the 10-channel one.
-    result = MotorTemperatureSciML.Models.Tests.TestTNNProfileAnalysis(stop = 10.0)
+    result = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfileAnalysis(stop = 10.0)
     @test successful_retcode(result.sol)
     sys = symbolic_container(result)
 

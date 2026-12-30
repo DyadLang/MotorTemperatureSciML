@@ -17,7 +17,7 @@ end
 
 include("test_internals.jl")
 
-@testset "`MotorTemperatureSciML`" begin
+@testset "`MotorTemperatureSciMLDemo`" begin
 include("FastVectorInterpolation_test.jl")
 end
 include("DutyCycles/tests.jl")

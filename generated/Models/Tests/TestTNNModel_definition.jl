@@ -58,9 +58,9 @@ inputs.
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type MotorTemperatureSciML.Models.TNNModel
+  # Subcomponent model of type MotorTemperatureSciMLDemo.Models.TNNModel
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.TNNModel(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = MotorTemperatureSciMLDemo.Models.TNNModel(; __overrides = __sub_model_overrides))
   # Subcomponent src_u_q of type BlockComponents.Sources.Constant
   __sub_src_u_q_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_q")
   push!(__systems, @named src_u_q = BlockComponents.Sources.Constant(; k=Float64(50.0), __overrides = __sub_src_u_q_overrides))
