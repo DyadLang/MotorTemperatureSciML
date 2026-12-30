@@ -1,4 +1,4 @@
-using MotorTemperatureSciML: margin_verdict, cycle_verdict, condition_cells, outside_share, fitted_conditions, verdict_table
+using MotorTemperatureSciMLDemo: margin_verdict, cycle_verdict, condition_cells, outside_share, fitted_conditions, verdict_table
 using DataFrames: DataFrame
 
 @testset "Duty cycle verdict rule" begin
@@ -29,7 +29,7 @@ using DataFrames: DataFrame
 end
 
 @testset "Duty cycle analyses" begin
-    D = MotorTemperatureSciML.DutyCycles
+    D = MotorTemperatureSciMLDemo.DutyCycles
     # Saved peaks. A change of the model, the fit or the solver changes them.
     for (analysis, winding, magnet, outside, expected) in (
             (D.Cycle71FiveFits, 106.6, 76.7, 1.6, "within limits"), (D.Cycle36OneFit, 102.4, 42.9, 23.3, "bench test"),
@@ -47,5 +47,5 @@ end
     @test tight.predicted_peak_C[1] ≈ 131.6 atol = 0.1
     # A fit with the conditions of other cycles stops, before the solver runs.
     @test_throws "Use the conditions file of the same cycles" D.Cycle36OneFit(;
-        calibration = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv")
+        calibration = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv")
 end

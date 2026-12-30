@@ -5,11 +5,11 @@ The measured temperatures must equal the first and last rows of the data file. T
 uses its default values here, so it starts at 30 °C. The `Cycle2` analyses load a fit.
 """
 test component DutyCycle2
-  extends MotorTemperatureSciML.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciML/data/profile_2.parquet")
+  extends MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciMLDemo/data/profile_2.parquet")
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/DutyCycle2.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/DutyCycle2.svg"},
     "tests": {
       "run": {
         "stop": 9678.0,

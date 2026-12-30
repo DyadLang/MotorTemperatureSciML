@@ -19,7 +19,7 @@ end
 
 import BlockComponents
 let api = isdefined(BlockComponents, :__dyad_constructor_api) ? BlockComponents.__dyad_constructor_api : 1
-  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but MotorTemperatureSciML requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated MotorTemperatureSciML.")
+  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but MotorTemperatureSciMLDemo requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated MotorTemperatureSciMLDemo.")
 end
 import DyadData
 import DyadInterface

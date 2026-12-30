@@ -33,7 +33,7 @@ end
 # synthetic placeholder data this demo was first prototyped against, which left
 # `torque` scaled 8.6x too small and `motor_speed` 4.25x too large.
 
-const NORMALIZATION_URI = "dyad://MotorTemperatureSciML/data/normalization.toml"
+const NORMALIZATION_URI = "dyad://MotorTemperatureSciMLDemo/data/normalization.toml"
 
 """
     reference_max_abs() -> NamedTuple

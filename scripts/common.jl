@@ -5,7 +5,7 @@
 # the constants the scripts agree on and their default training horizon.
 # Everything here is independent of the optimizer budget.
 
-using MotorTemperatureSciML
+using MotorTemperatureSciMLDemo
 using DyadModelOptimizer
 using DyadModelOptimizer: search_space_names
 using CSV, DataFrames

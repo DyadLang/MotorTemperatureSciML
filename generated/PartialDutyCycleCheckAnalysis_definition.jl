@@ -5,14 +5,14 @@
 
 
 using DyadInterface
-using MotorTemperatureSciML: AbstractPartialDutyCycleCheckAnalysisSpec, PartialDutyCycleCheckAnalysisSpec
+using MotorTemperatureSciMLDemo: AbstractPartialDutyCycleCheckAnalysisSpec, PartialDutyCycleCheckAnalysisSpec
 @kwdef struct PartialDutyCycleCheckAnalysis__Spec <: AbstractPartialDutyCycleCheckAnalysisSpec
   name::Symbol = :PartialDutyCycleCheckAnalysis
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
   # Calibrated parameters CSV (dyad:// URI or path)
-  var"calibration"::String = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv"
+  var"calibration"::String = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv"
   # Time spent per torque and speed cell in the fitted cycles, CSV (dyad:// URI or path)
-  var"conditions"::String = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv"
+  var"conditions"::String = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv"
   # Winding temperature limit [degC]
   var"winding_limit"::Float64 = 120.0
   # Magnet temperature limit [degC]

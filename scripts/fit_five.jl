@@ -7,7 +7,7 @@ include("common.jl")
 using DyadInterface: symbolic_container
 using OrdinaryDiffEqTsit5: Tsit5
 using ADTypes, ForwardDiff, Printf, Dates
-const M = MotorTemperatureSciML
+const M = MotorTemperatureSciMLDemo
 kind, start, name = ARGS; const OUT = joinpath(RUNS_DIR, "fit5"); mkpath(OUT)
 const PROFILE_DIR = get(ENV, "PROFILE_DIR", joinpath(RUNS_DIR, "profiles"))   # written by prepare_data.jl
 const CYCLES = parse.(Int, split(get(ENV, "FIT_CYCLES", "79,20,27,65,75"), ",")); const STRIDE = 10   # compare every 5 s

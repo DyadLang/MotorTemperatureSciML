@@ -5,11 +5,11 @@ The measured temperatures must equal the first and last rows of the data file. T
 uses its default values here, so it starts at 30 °C. The `Cycle71` analyses load a fit.
 """
 test component DutyCycle71Formulas
-  extends MotorTemperatureSciML.Models.Tests.TestSimpleProfile(data_file = "dyad://MotorTemperatureSciML/data/profile_71.parquet")
+  extends MotorTemperatureSciMLDemo.Models.Tests.TestSimpleProfile(data_file = "dyad://MotorTemperatureSciMLDemo/data/profile_71.parquet")
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/DutyCycle71Formulas.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/DutyCycle71Formulas.svg"},
     "tests": {
       "run": {
         "stop": 7327.5,

@@ -14,7 +14,7 @@
 # Local training, validation and animation outputs.
 /runs/
 
-# Parameters written by the TrainTNN* story analyses (dyad://MotorTemperatureSciML/story/...).
+# Parameters written by the TrainTNN* story analyses (dyad://MotorTemperatureSciMLDemo/story/...).
 /assets/story/
 # Python reference script/test bytecode caches.
 __pycache__/

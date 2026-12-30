@@ -6,7 +6,7 @@ The measured temperatures must equal the first row of the data file and the row 
 time. The model uses its default values here, so it starts at 30 °C.
 """
 test component TestSimpleProfile
-  model = MotorTemperatureSciML.Models.SimpleThermalModel() {
+  model = MotorTemperatureSciMLDemo.Models.SimpleThermalModel() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 650, "y1": 100, "x2": 1150, "y2": 600}
@@ -17,26 +17,26 @@ test component TestSimpleProfile
   # per `t`, vector return, `interpolator(t)[i]` CSE'd across the 10 reads.
   # See dyad/FastVectorInterpolation.dyad for why this beats stacked
   # `BlockComponents.Tables.Interpolation` instances under ForwardDiff.
-  interp_inputs = MotorTemperatureSciML.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_inputs, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 10) {
+  interp_inputs = MotorTemperatureSciMLDemo.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_inputs, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 10) {
     "Dyad": {
       "placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 250, "x2": 300, "y2": 450}}
     }
   }
   # Single multi-channel interpolator for the 4 measured temperatures.
   # Order: 1=pm, 2=stator_yoke, 3=stator_tooth, 4=stator_winding.
-  interp_meas = MotorTemperatureSciML.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_meas, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 4) {
+  interp_meas = MotorTemperatureSciMLDemo.FastVectorInterpolation(interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset = ds_meas, extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs = 4) {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 100, "y1": 900, "x2": 300, "y2": 1100}
       }
     }
   }
-  inputs = MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux() {
+  inputs = MotorTemperatureSciMLDemo.SignalRouting.OperatingConditionsDemux() {
     "Dyad": {
       "placement": {"diagram": {"iconName": "default", "x1": 400, "y1": 100, "x2": 500, "y2": 600}}
     }
   }
-  measurements = MotorTemperatureSciML.SignalRouting.TemperatureDemux() {
+  measurements = MotorTemperatureSciMLDemo.SignalRouting.TemperatureDemux() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 400, "y1": 800, "x2": 500, "y2": 1200}
@@ -44,12 +44,12 @@ test component TestSimpleProfile
     }
   }
   "Parquet file with the profile's inputs and measured temperatures (see scripts/prepare_data.jl)"
-  structural parameter data_file::String = "dyad://MotorTemperatureSciML/data/profile_17.parquet"
+  structural parameter data_file::String = "dyad://MotorTemperatureSciMLDemo/data/profile_17.parquet"
   # `profile_table` opens the Parquet file; drop it once DyadData reads Parquet natively.
   "Operating conditions of the duty cycle, 10 channels"
-  structural parameter ds_inputs::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciML.profile_table(data_file), independent_var = "time", dependent_vars = ["u_q", "coolant", "u_d", "motor_speed", "i_d", "i_q", "ambient", "torque", "i_s", "u_s"])
+  structural parameter ds_inputs::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciMLDemo.profile_table(data_file), independent_var = "time", dependent_vars = ["u_q", "coolant", "u_d", "motor_speed", "i_d", "i_q", "ambient", "torque", "i_s", "u_s"])
   "Measured temperatures of the duty cycle, 4 channels"
-  structural parameter ds_meas::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciML.profile_table(data_file), independent_var = "time", dependent_vars = ["pm", "stator_yoke", "stator_tooth", "stator_winding"])
+  structural parameter ds_meas::DyadData.DyadTimeseries = DyadData.DyadTimeseries(MotorTemperatureSciMLDemo.profile_table(data_file), independent_var = "time", dependent_vars = ["pm", "stator_yoke", "stator_tooth", "stator_winding"])
   "Measured magnet temperature [degC]"
   variable T_pm_meas::Real
   "Measured stator yoke temperature [degC]"
@@ -79,7 +79,7 @@ relations
   T_sw_meas = measurements.stator_winding
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/TestSimpleProfile.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/TestSimpleProfile.svg"},
     "labels": [
       {
         "label": "Operating conditions · 10 channels",

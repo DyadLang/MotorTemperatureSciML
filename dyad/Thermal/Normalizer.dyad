@@ -39,12 +39,12 @@ component Normalizer
 
   "Maximum temperature for normalisation [degC]"
   structural parameter MAX_TEMP::Real = 200.0
-  structural parameter max_abs_u_q::Real = MotorTemperatureSciML.REFERENCE_MAX_ABS.u_q
-  structural parameter max_abs_u_d::Real = MotorTemperatureSciML.REFERENCE_MAX_ABS.u_d
-  structural parameter max_abs_motor_speed::Real = MotorTemperatureSciML.REFERENCE_MAX_ABS.motor_speed
-  structural parameter max_abs_i_d::Real = MotorTemperatureSciML.REFERENCE_MAX_ABS.i_d
-  structural parameter max_abs_i_q::Real = MotorTemperatureSciML.REFERENCE_MAX_ABS.i_q
-  structural parameter max_abs_torque::Real = MotorTemperatureSciML.REFERENCE_MAX_ABS.torque
+  structural parameter max_abs_u_q::Real = MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.u_q
+  structural parameter max_abs_u_d::Real = MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.u_d
+  structural parameter max_abs_motor_speed::Real = MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.motor_speed
+  structural parameter max_abs_i_d::Real = MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.i_d
+  structural parameter max_abs_i_q::Real = MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.i_q
+  structural parameter max_abs_torque::Real = MotorTemperatureSciMLDemo.REFERENCE_MAX_ABS.torque
 relations
   out[1] = u_q_raw / max_abs_u_q
   out[2] = coolant_raw / MAX_TEMP
@@ -61,7 +61,7 @@ metadata {
     "labels": [
       {"label": "$(instance)", "x": 500, "y": 1130, "layer": "icon", "attrs": {}}
     ],
-    "icons": {"default": "dyad://MotorTemperatureSciML/Normalizer.svg", "tall": "dyad://MotorTemperatureSciML/NormalizerTall.svg"}
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/Normalizer.svg", "tall": "dyad://MotorTemperatureSciMLDemo/NormalizerTall.svg"}
   },
   "_links": {
     "u_q_raw": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": -25.0, "y1": 35.0, "x2": 25.0, "y2": 65.0}}}},

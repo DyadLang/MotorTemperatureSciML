@@ -5,8 +5,8 @@
 
 
 using DyadInterface
-using MotorTemperatureSciML: AbstractPartialDutyCycleAppAnalysisSpec, PartialDutyCycleAppAnalysisSpec
-@component function DutyCycleApp__System(; name = nothing, var"cycles"="71, 47, 24, 51, 36, 2", var"calibration"="dyad://MotorTemperatureSciML/data/fit_five_cycles.csv", var"conditions"="dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv", var"port"=8323, __overrides = Dict{String, Any}())
+using MotorTemperatureSciMLDemo: AbstractPartialDutyCycleAppAnalysisSpec, PartialDutyCycleAppAnalysisSpec
+@component function DutyCycleApp__System(; name = nothing, var"cycles"="71, 47, 24, 51, 36, 2", var"calibration"="dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv", var"conditions"="dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv", var"port"=8323, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -92,9 +92,9 @@ export DutyCycleApp__System
   # Measured duty cycles in the list, separated by commas
   var"cycles"::String = "71, 47, 24, 51, 36, 2"
   # Fitted parameters CSV (dyad:// URI or path)
-  var"calibration"::String = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv"
+  var"calibration"::String = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv"
   # Time spent per torque and speed cell in the fitted cycles, CSV (dyad:// URI or path)
-  var"conditions"::String = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv"
+  var"conditions"::String = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv"
   # Port the page is served on, to this computer only
   var"port"::Int = 8323
   __system::System = DutyCycleApp__System(; name, var"cycles"=var"cycles", var"calibration"=var"calibration", var"conditions"=var"conditions", var"port"=var"port")

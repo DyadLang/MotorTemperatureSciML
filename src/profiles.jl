@@ -10,7 +10,7 @@ using DyadInterface: symbolic_container
 const TRAIN_PROFILE = 17
 const TEST_PROFILES = (60, 62, 74)
 
-profile_uri(id) = "dyad://MotorTemperatureSciML/data/profile_$(id).parquet"
+profile_uri(id) = "dyad://MotorTemperatureSciMLDemo/data/profile_$(id).parquet"
 profile_path(id) = DyadData.resolve_dyad_uri(profile_uri(id)[8:end])
 
 """

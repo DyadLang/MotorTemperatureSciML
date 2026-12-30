@@ -5,8 +5,8 @@
 
 
 using DyadInterface
-using MotorTemperatureSciML: AbstractTNNTrainingAnalysisSpec, TNNTrainingAnalysisSpec
-@component function A2_TrainTNNQuick__System(; name = nothing, var"train_horizon"=7200.0, var"window"=75.0, var"batch_size"=32, var"block_size"=4, var"learning_rate"=0.001, var"inner_epochs"=12, var"outer_maxiters"=30, var"continuity_tol"=0.2, var"results_path"="dyad://MotorTemperatureSciML/story/calibrated_params.csv", var"abstol"=0.000001, var"reltol"=0.000001, __overrides = Dict{String, Any}())
+using MotorTemperatureSciMLDemo: AbstractTNNTrainingAnalysisSpec, TNNTrainingAnalysisSpec
+@component function A2_TrainTNNQuick__System(; name = nothing, var"train_horizon"=7200.0, var"window"=75.0, var"batch_size"=32, var"block_size"=4, var"learning_rate"=0.001, var"inner_epochs"=12, var"outer_maxiters"=30, var"continuity_tol"=0.2, var"results_path"="dyad://MotorTemperatureSciMLDemo/story/calibrated_params.csv", var"abstol"=0.000001, var"reltol"=0.000001, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -96,9 +96,9 @@ using MotorTemperatureSciML: AbstractTNNTrainingAnalysisSpec, TNNTrainingAnalysi
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type MotorTemperatureSciML.Models.Tests.TestTNNProfile
+  # Subcomponent model of type MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -137,7 +137,7 @@ export A2_TrainTNNQuick__System
   # Stopping test: largest junction gap [degC]
   var"continuity_tol"::Float64 = 0.2
   # Where to write the calibrated parameters (dyad:// URI or path); empty skips
-  var"results_path"::String = "dyad://MotorTemperatureSciML/story/calibrated_params.csv"
+  var"results_path"::String = "dyad://MotorTemperatureSciMLDemo/story/calibrated_params.csv"
   var"abstol"::Float64 = 0.000001
   var"reltol"::Float64 = 0.000001
   # Data-driven harness for `TNNModel`: one drive profile of the Paderborn PMSM
@@ -146,11 +146,11 @@ export A2_TrainTNNQuick__System
   # validation script re-instantiates this harness with the held-out profiles
   # (60, 62, 74) by overriding `data_file`.
   # 
-  # Two `MotorTemperatureSciML.FastVectorInterpolation` instances feed the 10
+  # Two `MotorTemperatureSciMLDemo.FastVectorInterpolation` instances feed the 10
   # time-varying operating-condition inputs and the 4 measured temperatures into
   # the model — one shared time search per RHS call, no FunctionWrapper boxing on
   # the parameter slot.
-  var"model"::Union{Nothing, System} = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
+  var"model"::Union{Nothing, System} = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
   __system::System = A2_TrainTNNQuick__System(; name, var"train_horizon"=var"train_horizon", var"window"=var"window", var"batch_size"=var"batch_size", var"block_size"=var"block_size", var"learning_rate"=var"learning_rate", var"inner_epochs"=var"inner_epochs", var"outer_maxiters"=var"outer_maxiters", var"continuity_tol"=var"continuity_tol", var"results_path"=var"results_path", var"abstol"=var"abstol", var"reltol"=var"reltol")
 end
 

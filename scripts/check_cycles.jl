@@ -1,10 +1,10 @@
 # Runs the live analyses and saves their tables, curves and figures in runs/live/.
-using MotorTemperatureSciML, CSV, CairoMakie
+using MotorTemperatureSciMLDemo, CSV, CairoMakie
 using DyadInterface: artifacts
-const D = MotorTemperatureSciML.DutyCycles
+const D = MotorTemperatureSciMLDemo.DutyCycles
 out = joinpath(@__DIR__, "..", "runs", "live"); mkpath(out)
-const FIVE = (; calibration = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv",
-                conditions = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv")
+const FIVE = (; calibration = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv",
+                conditions = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv")
 for (name, f) in ("cycle71_five_fits" => D.Cycle71FiveFits, "cycle36_one_fit" => D.Cycle36OneFit,
                   "cycle36_five_fits" => D.Cycle36FiveFits, "cycle2_five_fits" => D.Cycle2FiveFits,
                   "cycle24_five_fits" => () -> check_duty_cycle(24; FIVE...))

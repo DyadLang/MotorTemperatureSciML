@@ -7,7 +7,7 @@ so the temperature states drift toward the mean of the coolant and ambient
 inputs.
 """
 test component TestTNNModel
-  model = MotorTemperatureSciML.Models.TNNModel() {^model}
+  model = MotorTemperatureSciMLDemo.Models.TNNModel() {^model}
 
   "Typical operating point inputs"
   src_u_q = BlockComponents.Sources.Constant(k = 50.0) {^src_u_q}

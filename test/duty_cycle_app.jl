@@ -1,4 +1,4 @@
-using MotorTemperatureSciML: thin
+using MotorTemperatureSciMLDemo: thin
 using Sockets: connect
 
 @testset "Duty cycle app" begin
@@ -9,7 +9,7 @@ using Sockets: connect
     @test length(short.y) < 1000
     @test maximum(short.y) == 130.0
 
-    app = MotorTemperatureSciML.DutyCycles.DutyCycleApp(; port = 18323).server
+    app = MotorTemperatureSciMLDemo.DutyCycles.DutyCycleApp(; port = 18323).server
     origin = "http://localhost:$(app.port)"
     function ask(method, path; origin = origin)
         io = connect("127.0.0.1", app.port)
@@ -41,7 +41,7 @@ using Sockets: connect
     @test startswith(ask("GET", "/nothing"), "HTTP/1.1 404")
 
     # A second start closes the first one.
-    again = MotorTemperatureSciML.DutyCycles.DutyCycleApp(; port = 18323).server
+    again = MotorTemperatureSciMLDemo.DutyCycles.DutyCycleApp(; port = 18323).server
     @test !isopen(app)
     @test isopen(again)
     close(again)

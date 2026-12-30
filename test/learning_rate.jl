@@ -1,5 +1,5 @@
 @testset "Adam callback refines physical shooting-state steps" begin
-    M = MotorTemperatureSciML
+    M = MotorTemperatureSciMLDemo
     O = M.Optimisers
     callbacks = Ref(0)
     alg = M.make_sms(; n_segments = 96, batch_size = 32, block_size = 4,

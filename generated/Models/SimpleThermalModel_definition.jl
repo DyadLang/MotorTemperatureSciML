@@ -96,27 +96,27 @@ values replace the two neural networks.
   __constants = Any[]
 
   ### Components
-  # Subcomponent normalizer of type MotorTemperatureSciML.Thermal.Normalizer
+  # Subcomponent normalizer of type MotorTemperatureSciMLDemo.Thermal.Normalizer
   __sub_normalizer_overrides = __pop_subcomponent_overrides!(__overrides, "normalizer")
-  push!(__systems, @named normalizer = MotorTemperatureSciML.Thermal.Normalizer(; MAX_TEMP=MAX_TEMP, __overrides = __sub_normalizer_overrides))
-  # Subcomponent conductances of type MotorTemperatureSciML.Networks.SimpleConductances
+  push!(__systems, @named normalizer = MotorTemperatureSciMLDemo.Thermal.Normalizer(; MAX_TEMP=MAX_TEMP, __overrides = __sub_normalizer_overrides))
+  # Subcomponent conductances of type MotorTemperatureSciMLDemo.Networks.SimpleConductances
   __sub_conductances_overrides = __pop_subcomponent_overrides!(__overrides, "conductances")
-  push!(__systems, @named conductances = MotorTemperatureSciML.Networks.SimpleConductances(; __overrides = __sub_conductances_overrides))
-  # Subcomponent losses of type MotorTemperatureSciML.Networks.SimpleLosses
+  push!(__systems, @named conductances = MotorTemperatureSciMLDemo.Networks.SimpleConductances(; __overrides = __sub_conductances_overrides))
+  # Subcomponent losses of type MotorTemperatureSciMLDemo.Networks.SimpleLosses
   __sub_losses_overrides = __pop_subcomponent_overrides!(__overrides, "losses")
-  push!(__systems, @named losses = MotorTemperatureSciML.Networks.SimpleLosses(; __overrides = __sub_losses_overrides))
-  # Subcomponent cap_block of type MotorTemperatureSciML.Thermal.CapacitanceBlock
+  push!(__systems, @named losses = MotorTemperatureSciMLDemo.Networks.SimpleLosses(; __overrides = __sub_losses_overrides))
+  # Subcomponent cap_block of type MotorTemperatureSciMLDemo.Thermal.CapacitanceBlock
   __sub_cap_block_overrides = __pop_subcomponent_overrides!(__overrides, "cap_block")
-  push!(__systems, @named cap_block = MotorTemperatureSciML.Thermal.CapacitanceBlock(; __overrides = __sub_cap_block_overrides))
-  # Subcomponent thermal of type MotorTemperatureSciML.Thermal.ThermalDynamics
+  push!(__systems, @named cap_block = MotorTemperatureSciMLDemo.Thermal.CapacitanceBlock(; __overrides = __sub_cap_block_overrides))
+  # Subcomponent thermal of type MotorTemperatureSciMLDemo.Thermal.ThermalDynamics
   __sub_thermal_overrides = __pop_subcomponent_overrides!(__overrides, "thermal")
-  push!(__systems, @named thermal = MotorTemperatureSciML.Thermal.ThermalDynamics(; __overrides = __sub_thermal_overrides))
-  # Subcomponent boundaries of type MotorTemperatureSciML.SignalRouting.BoundaryTemperatures
+  push!(__systems, @named thermal = MotorTemperatureSciMLDemo.Thermal.ThermalDynamics(; __overrides = __sub_thermal_overrides))
+  # Subcomponent boundaries of type MotorTemperatureSciMLDemo.SignalRouting.BoundaryTemperatures
   __sub_boundaries_overrides = __pop_subcomponent_overrides!(__overrides, "boundaries")
-  push!(__systems, @named boundaries = MotorTemperatureSciML.SignalRouting.BoundaryTemperatures(; __overrides = __sub_boundaries_overrides))
-  # Subcomponent outputs of type MotorTemperatureSciML.Thermal.TemperatureOutputs
+  push!(__systems, @named boundaries = MotorTemperatureSciMLDemo.SignalRouting.BoundaryTemperatures(; __overrides = __sub_boundaries_overrides))
+  # Subcomponent outputs of type MotorTemperatureSciMLDemo.Thermal.TemperatureOutputs
   __sub_outputs_overrides = __pop_subcomponent_overrides!(__overrides, "outputs")
-  push!(__systems, @named outputs = MotorTemperatureSciML.Thermal.TemperatureOutputs(; MAX_TEMP=MAX_TEMP, __overrides = __sub_outputs_overrides))
+  push!(__systems, @named outputs = MotorTemperatureSciMLDemo.Thermal.TemperatureOutputs(; MAX_TEMP=MAX_TEMP, __overrides = __sub_outputs_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

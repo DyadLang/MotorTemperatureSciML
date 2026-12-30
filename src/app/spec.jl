@@ -6,8 +6,8 @@ abstract type AbstractPartialDutyCycleAppAnalysisSpec <: AbstractAnalysisSpec en
 @kwdef struct PartialDutyCycleAppAnalysisSpec <: AbstractPartialDutyCycleAppAnalysisSpec
     name::Symbol = :PartialDutyCycleAppAnalysis
     cycles::String = "71, 47, 24, 51, 36, 2"
-    calibration::String = "dyad://MotorTemperatureSciML/data/fit_five_cycles.csv"
-    conditions::String = "dyad://MotorTemperatureSciML/data/conditions_five_cycles.csv"
+    calibration::String = "dyad://MotorTemperatureSciMLDemo/data/fit_five_cycles.csv"
+    conditions::String = "dyad://MotorTemperatureSciMLDemo/data/conditions_five_cycles.csv"
     port::Int = 8323
     overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
     __system::Union{Nothing, System} = nothing

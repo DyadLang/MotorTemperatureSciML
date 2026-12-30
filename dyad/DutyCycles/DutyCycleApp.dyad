@@ -4,6 +4,6 @@ Opens the duty cycle app with the model fitted to five measured cycles.
 The first run compiles the model and takes about 90 seconds. Then the tab opens.
 """
 analysis DutyCycleApp
-  extends MotorTemperatureSciML.PartialDutyCycleAppAnalysis()
+  extends MotorTemperatureSciMLDemo.PartialDutyCycleAppAnalysis()
 relations
 end

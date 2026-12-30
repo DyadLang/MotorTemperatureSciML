@@ -15,7 +15,7 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "Story", 
 end
 
 
-@testset "`MotorTemperatureSciML.Story`" begin
+@testset "`MotorTemperatureSciMLDemo.Story`" begin
 include("HighTempTNNModel_test.jl")
 include("TestTNNProfile60_test.jl")
 include("TestTNNProfile62_test.jl")

@@ -21,8 +21,8 @@ mid-range and the loss network near zero, so every node relaxes towards the
 coolant and ambient temperatures and misses the measured heating.
 """
 analysis A1_UntrainedTNN
-  extends MotorTemperatureSciML.TNNFreeRunAnalysis(calibration = "", reference = "")
-  model = MotorTemperatureSciML.Models.Tests.TestTNNProfile()
+  extends MotorTemperatureSciMLDemo.TNNFreeRunAnalysis(calibration = "", reference = "")
+  model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile()
 end
 
 """
@@ -34,9 +34,9 @@ Continuity success does not guarantee a fully trained model: inspect FitPlot
 and ErrorTable as well. This replaces the old six-update pipeline check.
 """
 analysis A2_TrainTNNQuick
-  extends MotorTemperatureSciML.TNNTrainingAnalysis(inner_epochs = 12, outer_maxiters = 30,
-    results_path = "dyad://MotorTemperatureSciML/story/calibrated_params.csv")
-  model = MotorTemperatureSciML.Models.Tests.TestTNNProfile()
+  extends MotorTemperatureSciMLDemo.TNNTrainingAnalysis(inner_epochs = 12, outer_maxiters = 30,
+    results_path = "dyad://MotorTemperatureSciMLDemo/story/calibrated_params.csv")
+  model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile()
 end
 
 """
@@ -45,10 +45,10 @@ parameters `A2_TrainTNNQuick` just wrote. Compare this short fit with the
 shipped full calibration in the next plot.
 """
 analysis A3_RetrainedTNN
-  extends MotorTemperatureSciML.TNNFreeRunAnalysis(
-    calibration = "dyad://MotorTemperatureSciML/story/calibrated_params.csv",
-    reference = "dyad://MotorTemperatureSciML/data/pytorch_profile_17.parquet")
-  model = MotorTemperatureSciML.Models.Tests.TestTNNProfile()
+  extends MotorTemperatureSciMLDemo.TNNFreeRunAnalysis(
+    calibration = "dyad://MotorTemperatureSciMLDemo/story/calibrated_params.csv",
+    reference = "dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_17.parquet")
+  model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile()
 end
 
 """
@@ -57,10 +57,10 @@ training profile including the held-out tail after 7200 s, with the PyTorch
 reference TNN trained on the same profile overlaid.
 """
 analysis A4_CalibratedTNN
-  extends MotorTemperatureSciML.TNNFreeRunAnalysis(
-    calibration = "dyad://MotorTemperatureSciML/data/calibrated_params.csv",
-    reference = "dyad://MotorTemperatureSciML/data/pytorch_profile_17.parquet")
-  model = MotorTemperatureSciML.Models.Tests.TestTNNProfile()
+  extends MotorTemperatureSciMLDemo.TNNFreeRunAnalysis(
+    calibration = "dyad://MotorTemperatureSciMLDemo/data/calibrated_params.csv",
+    reference = "dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_17.parquet")
+  model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile()
 end
 
 # ── Held-out profiles ────────────────────────────────────────────────────────
@@ -69,17 +69,17 @@ end
 
 "`TestTNNProfile` driven by held-out profile 60."
 test component TestTNNProfile60
-  extends MotorTemperatureSciML.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciML/data/profile_60.parquet")
+  extends MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciMLDemo/data/profile_60.parquet")
 end
 
 "`TestTNNProfile` driven by held-out profile 62."
 test component TestTNNProfile62
-  extends MotorTemperatureSciML.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciML/data/profile_62.parquet")
+  extends MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciMLDemo/data/profile_62.parquet")
 end
 
 "`TestTNNProfile` driven by held-out profile 74."
 test component TestTNNProfile74
-  extends MotorTemperatureSciML.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciML/data/profile_74.parquet")
+  extends MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(data_file = "dyad://MotorTemperatureSciMLDemo/data/profile_74.parquet")
 end
 
 """
@@ -88,27 +88,27 @@ saw. Both the Dyad and the PyTorch model trained on a single profile, so this
 is a stress test: the published TNN trains on 66 profiles.
 """
 analysis A5_CalibratedTNNProfile60
-  extends MotorTemperatureSciML.TNNFreeRunAnalysis(
-    calibration = "dyad://MotorTemperatureSciML/data/calibrated_params.csv",
-    reference = "dyad://MotorTemperatureSciML/data/pytorch_profile_60.parquet",
+  extends MotorTemperatureSciMLDemo.TNNFreeRunAnalysis(
+    calibration = "dyad://MotorTemperatureSciMLDemo/data/calibrated_params.csv",
+    reference = "dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_60.parquet",
     train_horizon = 0)
   model = TestTNNProfile60()
 end
 
 "**3 · Held out.** The shipped calibration on profile 62."
 analysis A6_CalibratedTNNProfile62
-  extends MotorTemperatureSciML.TNNFreeRunAnalysis(
-    calibration = "dyad://MotorTemperatureSciML/data/calibrated_params.csv",
-    reference = "dyad://MotorTemperatureSciML/data/pytorch_profile_62.parquet",
+  extends MotorTemperatureSciMLDemo.TNNFreeRunAnalysis(
+    calibration = "dyad://MotorTemperatureSciMLDemo/data/calibrated_params.csv",
+    reference = "dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_62.parquet",
     train_horizon = 0)
   model = TestTNNProfile62()
 end
 
 "**3 · Held out.** The shipped calibration on profile 74."
 analysis A7_CalibratedTNNProfile74
-  extends MotorTemperatureSciML.TNNFreeRunAnalysis(
-    calibration = "dyad://MotorTemperatureSciML/data/calibrated_params.csv",
-    reference = "dyad://MotorTemperatureSciML/data/pytorch_profile_74.parquet",
+  extends MotorTemperatureSciMLDemo.TNNFreeRunAnalysis(
+    calibration = "dyad://MotorTemperatureSciMLDemo/data/calibrated_params.csv",
+    reference = "dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_74.parquet",
     train_horizon = 0)
   model = TestTNNProfile74()
 end

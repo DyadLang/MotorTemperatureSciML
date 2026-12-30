@@ -50,10 +50,10 @@ component PowerLossNet
       }
     }
   }
-  nn = DyadModelDiscovery.NeuralNetworkBlock(n_input = n_in, n_output = n_out, chain = MotorTemperatureSciML.power_loss_chain()) {
+  nn = DyadModelDiscovery.NeuralNetworkBlock(n_input = n_in, n_output = n_out, chain = MotorTemperatureSciMLDemo.power_loss_chain()) {
     "Dyad": {"placement": {"diagram": {"x1": 550, "y1": 150, "x2": 850, "y2": 450}}}
   }
-  mux = MotorTemperatureSciML.SignalRouting.FeatureMux(n_x = n_x, n_T = n_T) {
+  mux = MotorTemperatureSciMLDemo.SignalRouting.FeatureMux(n_x = n_x, n_T = n_T) {
     "Dyad": {"placement": {"diagram": {"x1": 245, "y1": 100, "x2": 405, "y2": 500}}}
   }
 relations
@@ -87,7 +87,7 @@ metadata {
         "attrs": {"font-size": "20", "width": "max-content", "white-space": "nowrap"}
       }
     ],
-    "icons": {"default": "dyad://MotorTemperatureSciML/PowerLossNet.svg"}
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/PowerLossNet.svg"}
   }
 }
 end

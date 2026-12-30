@@ -5,8 +5,8 @@
 
 
 using DyadInterface
-using MotorTemperatureSciML: AbstractTNNFreeRunAnalysisSpec, TNNFreeRunAnalysisSpec
-@component function A3_RetrainedTNN__System(; name = nothing, var"calibration"="dyad://MotorTemperatureSciML/story/calibrated_params.csv", var"reference"="dyad://MotorTemperatureSciML/data/pytorch_profile_17.parquet", var"train_horizon"=7200.0, var"stop"=0.0, var"abstol"=0.000001, var"reltol"=0.000001, __overrides = Dict{String, Any}())
+using MotorTemperatureSciMLDemo: AbstractTNNFreeRunAnalysisSpec, TNNFreeRunAnalysisSpec
+@component function A3_RetrainedTNN__System(; name = nothing, var"calibration"="dyad://MotorTemperatureSciMLDemo/story/calibrated_params.csv", var"reference"="dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_17.parquet", var"train_horizon"=7200.0, var"stop"=0.0, var"abstol"=0.000001, var"reltol"=0.000001, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -76,9 +76,9 @@ using MotorTemperatureSciML: AbstractTNNFreeRunAnalysisSpec, TNNFreeRunAnalysisS
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type MotorTemperatureSciML.Models.Tests.TestTNNProfile
+  # Subcomponent model of type MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -101,9 +101,9 @@ export A3_RetrainedTNN__System
   name::Symbol = :A3_RetrainedTNN
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
   # Calibrated parameters CSV (dyad:// URI or path); empty runs the untrained model
-  var"calibration"::String = "dyad://MotorTemperatureSciML/story/calibrated_params.csv"
+  var"calibration"::String = "dyad://MotorTemperatureSciMLDemo/story/calibrated_params.csv"
   # PyTorch reference predictions (Parquet, dyad:// URI or path); empty for none
-  var"reference"::String = "dyad://MotorTemperatureSciML/data/pytorch_profile_17.parquet"
+  var"reference"::String = "dyad://MotorTemperatureSciMLDemo/data/pytorch_profile_17.parquet"
   # End of the training horizon, marked on the plots; 0 hides the marker
   var"train_horizon"::Float64 = 7200.0
   # Simulation end; 0 runs the whole profile
@@ -116,11 +116,11 @@ export A3_RetrainedTNN__System
   # validation script re-instantiates this harness with the held-out profiles
   # (60, 62, 74) by overriding `data_file`.
   # 
-  # Two `MotorTemperatureSciML.FastVectorInterpolation` instances feed the 10
+  # Two `MotorTemperatureSciMLDemo.FastVectorInterpolation` instances feed the 10
   # time-varying operating-condition inputs and the 4 measured temperatures into
   # the model — one shared time search per RHS call, no FunctionWrapper boxing on
   # the parameter slot.
-  var"model"::Union{Nothing, System} = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
+  var"model"::Union{Nothing, System} = MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
   __system::System = A3_RetrainedTNN__System(; name, var"calibration"=var"calibration", var"reference"=var"reference", var"train_horizon"=var"train_horizon", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol")
 end
 

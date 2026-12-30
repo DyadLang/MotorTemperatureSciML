@@ -3,7 +3,7 @@ using Statistics: mean
 
 # The README and docs/duty-cycle-check.md quote these numbers.
 @testset "Saved scores of the 54 test cycles" begin
-    data = joinpath(pkgdir(MotorTemperatureSciML), "assets", "data")
+    data = joinpath(pkgdir(MotorTemperatureSciMLDemo), "assets", "data")
     split_file = read(joinpath(data, "split.json"), String)
     test_ids = parse.(Int, split(match(r"\"test\":\s*\[([^\]]*)\]", split_file)[1], ","))
     for (file, winding, magnet, correct, clear) in (

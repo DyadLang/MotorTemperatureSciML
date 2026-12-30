@@ -14,7 +14,7 @@ relations
   T_stator_winding = MAX_TEMP * T[4]
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/TemperatureOutputs.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/TemperatureOutputs.svg"},
     "labels": [
       {"label": "$(instance)", "x": 500, "y": -130}
     ]

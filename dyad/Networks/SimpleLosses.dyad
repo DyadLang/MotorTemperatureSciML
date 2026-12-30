@@ -37,7 +37,7 @@ relations
   out[4] = exp(k[7]) * x[9] ^ 2 * (1 + alpha_cu * (MAX_TEMP * T[4] - 20.0)) + exp(k[8]) * x[4] ^ 2 * x[9] ^ 2
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/SimpleLosses.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/SimpleLosses.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -60, "layer": "icon", "attrs": {}}]
   },
   "_links": {

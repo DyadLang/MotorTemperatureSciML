@@ -1,4 +1,4 @@
-# MotorTemperatureSciML
+# MotorTemperatureSciMLDemo
 
 Estimate four internal electric-motor temperatures from measured operating
 conditions. Two small neural networks estimate heat generation and heat
@@ -24,8 +24,8 @@ This demo is part of the [DyadDemos](https://github.com/DyadLang/DyadDemos) coll
 Get it on its own with:
 
 ```sh
-git clone https://github.com/DyadLang/MotorTemperatureSciML.git
-cd MotorTemperatureSciML
+git clone https://github.com/DyadLang/MotorTemperatureSciMLDemo.git
+cd MotorTemperatureSciMLDemo
 ```
 
 ## Try the demo
@@ -39,7 +39,7 @@ the VS Code REPL command), then instantiate the standalone project:
 ```bash
 export JULIAUP_SERVER="https://juliahub.com/juliabin"
 export JULIAUP_DEPOT_PATH="$HOME/.julia/juliaup-depots/juliahub.com"
-cd MotorTemperatureSciML
+cd MotorTemperatureSciMLDemo
 julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.instantiate()'
 ```
 
@@ -149,8 +149,8 @@ makes the winding too hot, and the measurements agree:
 Run the analysis `DutyCycles.DutyCycleApp` in Dyad Studio, or from Julia:
 
 ```julia
-using MotorTemperatureSciML
-MotorTemperatureSciML.DutyCycles.DutyCycleApp()
+using MotorTemperatureSciMLDemo
+MotorTemperatureSciMLDemo.DutyCycles.DutyCycleApp()
 ```
 
 Select a measured duty cycle and select **Run**. Each run solves the model and gives

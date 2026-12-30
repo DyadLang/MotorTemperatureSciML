@@ -55,7 +55,7 @@ metadata {
     "labels": [
       {"label": "$(instance)", "x": 500, "y": -130, "layer": "icon", "attrs": {}}
     ],
-    "icons": {"default": "dyad://MotorTemperatureSciML/ThermalDynamics.svg"}
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/ThermalDynamics.svg"}
   },
   "_links": {
     "conducts": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": -25.0, "y1": 175.0, "x2": 25.0, "y2": 225.0, "show": 1}}}},

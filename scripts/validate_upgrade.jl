@@ -3,7 +3,7 @@
 # JULIA_NUM_THREADS=2 julia +dyad-3.6.0 --project scripts/validate_upgrade.jl
 # DYAD_UPGRADE_OUTPUT selects the output directory; DYAD_UPGRADE_ONLY is a
 # comma-separated subset for retrying analyses after a failure.
-using MotorTemperatureSciML
+using MotorTemperatureSciMLDemo
 using DyadInterface
 using ModelingToolkit
 using DyadModelOptimizer: search_space_names
@@ -83,47 +83,47 @@ function validate_analysis(f, name)
 end
 
 validate_analysis("Networks.Tests.TestConductanceNetAnalysis") do
-    MotorTemperatureSciML.Networks.Tests.TestConductanceNetAnalysis(; )
+    MotorTemperatureSciMLDemo.Networks.Tests.TestConductanceNetAnalysis(; )
 end
 
 validate_analysis("Networks.Tests.TestPowerLossNetAnalysis") do
-    MotorTemperatureSciML.Networks.Tests.TestPowerLossNetAnalysis(; )
+    MotorTemperatureSciMLDemo.Networks.Tests.TestPowerLossNetAnalysis(; )
 end
 
 validate_analysis("Models.Tests.TestTNNModelAnalysis") do
-    MotorTemperatureSciML.Models.Tests.TestTNNModelAnalysis(; )
+    MotorTemperatureSciMLDemo.Models.Tests.TestTNNModelAnalysis(; )
 end
 
 validate_analysis("Models.Tests.TestTNNProfileAnalysis") do
-    MotorTemperatureSciML.Models.Tests.TestTNNProfileAnalysis(; )
+    MotorTemperatureSciMLDemo.Models.Tests.TestTNNProfileAnalysis(; )
 end
 
 validate_analysis("Story.A1_UntrainedTNN") do
-    MotorTemperatureSciML.Story.A1_UntrainedTNN(; )
+    MotorTemperatureSciMLDemo.Story.A1_UntrainedTNN(; )
 end
 
 validate_analysis("Story.A2_TrainTNNQuick") do
-    MotorTemperatureSciML.Story.A2_TrainTNNQuick(; results_path = joinpath(OUTPUT, "quick_params.csv"))
+    MotorTemperatureSciMLDemo.Story.A2_TrainTNNQuick(; results_path = joinpath(OUTPUT, "quick_params.csv"))
 end
 
 validate_analysis("Story.A3_RetrainedTNN") do
-    MotorTemperatureSciML.Story.A3_RetrainedTNN(; calibration = joinpath(OUTPUT, "quick_params.csv"))
+    MotorTemperatureSciMLDemo.Story.A3_RetrainedTNN(; calibration = joinpath(OUTPUT, "quick_params.csv"))
 end
 
 validate_analysis("Story.A4_CalibratedTNN") do
-    MotorTemperatureSciML.Story.A4_CalibratedTNN(; )
+    MotorTemperatureSciMLDemo.Story.A4_CalibratedTNN(; )
 end
 
 validate_analysis("Story.A5_CalibratedTNNProfile60") do
-    MotorTemperatureSciML.Story.A5_CalibratedTNNProfile60(; )
+    MotorTemperatureSciMLDemo.Story.A5_CalibratedTNNProfile60(; )
 end
 
 validate_analysis("Story.A6_CalibratedTNNProfile62") do
-    MotorTemperatureSciML.Story.A6_CalibratedTNNProfile62(; )
+    MotorTemperatureSciMLDemo.Story.A6_CalibratedTNNProfile62(; )
 end
 
 validate_analysis("Story.A7_CalibratedTNNProfile74") do
-    MotorTemperatureSciML.Story.A7_CalibratedTNNProfile74(; )
+    MotorTemperatureSciMLDemo.Story.A7_CalibratedTNNProfile74(; )
 end
 
 isempty(FAILURES) || error("Failed analyses: $(join(FAILURES, ", "))")

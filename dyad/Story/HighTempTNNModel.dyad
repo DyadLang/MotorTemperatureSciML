@@ -10,5 +10,5 @@ shipped in `assets/data/calibrated_params.csv` is scaled to 200 °C, so this
 variant wants a training run of its own.
 """
 component HighTempTNNModel
-  extends MotorTemperatureSciML.Models.TNNModel(MAX_TEMP = 250.0)
+  extends MotorTemperatureSciMLDemo.Models.TNNModel(MAX_TEMP = 250.0)
 end

@@ -3,7 +3,7 @@ Smoke test for `ConductanceNet`: drive with constant `0.5` inputs and confirm th
 analysis solves.
 """
 test component TestConductanceNet
-  net = MotorTemperatureSciML.Networks.ConductanceNet() {^net}
+  net = MotorTemperatureSciMLDemo.Networks.ConductanceNet() {^net}
   sources = [BlockComponents.Sources.Constant(k = 0.5) for i in 1:14] {^sources}
 relations
   # 14 constant sources: 10 into `x`, 4 into `T` (element-wise so the wires are drawn)

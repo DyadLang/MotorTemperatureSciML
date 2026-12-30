@@ -1,4 +1,4 @@
-module MotorTemperatureSciML
+module MotorTemperatureSciMLDemo
 using CairoMakie
 
 # Public surface: enough to build and fit the TNN inverse problem from outside
@@ -22,4 +22,4 @@ include("../generated/module.jl")
 include("profiles.jl")
 include("app/app.jl")
 
-end # module MotorTemperatureSciML
+end # module MotorTemperatureSciMLDemo

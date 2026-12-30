@@ -44,13 +44,13 @@ component TNNModel
   T_stator_tooth = RealOutput() {^T_stator_tooth}
   "Estimated stator-winding temperature [degC]"
   T_stator_winding = RealOutput() {^T_stator_winding}
-  normalizer = MotorTemperatureSciML.Thermal.Normalizer(MAX_TEMP = MAX_TEMP) {^normalizer}
-  cond_net = MotorTemperatureSciML.Networks.ConductanceNet() {^cond_net}
-  ploss_net = MotorTemperatureSciML.Networks.PowerLossNet() {^ploss_net}
-  cap_block = MotorTemperatureSciML.Thermal.CapacitanceBlock() {^cap_block}
-  thermal = MotorTemperatureSciML.Thermal.ThermalDynamics() {^thermal}
-  boundaries = MotorTemperatureSciML.SignalRouting.BoundaryTemperatures() {^boundaries}
-  outputs = MotorTemperatureSciML.Thermal.TemperatureOutputs(MAX_TEMP = MAX_TEMP) {^outputs}
+  normalizer = MotorTemperatureSciMLDemo.Thermal.Normalizer(MAX_TEMP = MAX_TEMP) {^normalizer}
+  cond_net = MotorTemperatureSciMLDemo.Networks.ConductanceNet() {^cond_net}
+  ploss_net = MotorTemperatureSciMLDemo.Networks.PowerLossNet() {^ploss_net}
+  cap_block = MotorTemperatureSciMLDemo.Thermal.CapacitanceBlock() {^cap_block}
+  thermal = MotorTemperatureSciMLDemo.Thermal.ThermalDynamics() {^thermal}
+  boundaries = MotorTemperatureSciMLDemo.SignalRouting.BoundaryTemperatures() {^boundaries}
+  outputs = MotorTemperatureSciMLDemo.Thermal.TemperatureOutputs(MAX_TEMP = MAX_TEMP) {^outputs}
   "Maximum temperature for de-normalisation [degC]"
   structural parameter MAX_TEMP::Real = 200.0
 relations
@@ -88,7 +88,7 @@ metadata {
       {"label": "Inverse capacitances", "x": 1110, "y": 860, "layer": "diagram", "attrs": {"font-size": "20", "width": "max-content", "white-space": "nowrap"}},
       {"label": "Temperatures [°C]", "x": 1480, "y": 180, "layer": "diagram", "attrs": {"font-size": "23", "width": "max-content", "white-space": "nowrap"}}
     ],
-    "icons": {"default": "dyad://MotorTemperatureSciML/TNNModel.svg"}
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/TNNModel.svg"}
   },
   "_links": {
     "u_q_raw": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": -25.0, "y1": 25.0, "x2": 25.0, "y2": 75.0}, "diagram": {"iconName": "default", "x1": 153.0, "y1": 228.0, "x2": 167.0, "y2": 242.0}}}},

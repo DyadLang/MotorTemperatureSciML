@@ -131,49 +131,49 @@ component SimpleThermalModel
       }
     }
   }
-  normalizer = MotorTemperatureSciML.Thermal.Normalizer(MAX_TEMP = MAX_TEMP) {
+  normalizer = MotorTemperatureSciMLDemo.Thermal.Normalizer(MAX_TEMP = MAX_TEMP) {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "tall", "x1": 250.0, "y1": 210.0, "x2": 530.0, "y2": 710.0}
       }
     }
   }
-  conductances = MotorTemperatureSciML.Networks.SimpleConductances() {
+  conductances = MotorTemperatureSciMLDemo.Networks.SimpleConductances() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 650.0, "y1": 150.0, "x2": 850.0, "y2": 350.0}
       }
     }
   }
-  losses = MotorTemperatureSciML.Networks.SimpleLosses() {
+  losses = MotorTemperatureSciMLDemo.Networks.SimpleLosses() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 650.0, "y1": 410.0, "x2": 850.0, "y2": 610.0}
       }
     }
   }
-  cap_block = MotorTemperatureSciML.Thermal.CapacitanceBlock() {
+  cap_block = MotorTemperatureSciMLDemo.Thermal.CapacitanceBlock() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 1035.0, "y1": 665.0, "x2": 1185.0, "y2": 815.0}
       }
     }
   }
-  thermal = MotorTemperatureSciML.Thermal.ThermalDynamics() {
+  thermal = MotorTemperatureSciMLDemo.Thermal.ThermalDynamics() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 990.0, "y1": 270.0, "x2": 1230.0, "y2": 510.0}
       }
     }
   }
-  boundaries = MotorTemperatureSciML.SignalRouting.BoundaryTemperatures() {
+  boundaries = MotorTemperatureSciMLDemo.SignalRouting.BoundaryTemperatures() {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 715.0, "y1": -25.0, "x2": 785.0, "y2": 115.0}
       }
     }
   }
-  outputs = MotorTemperatureSciML.Thermal.TemperatureOutputs(MAX_TEMP = MAX_TEMP) {
+  outputs = MotorTemperatureSciMLDemo.Thermal.TemperatureOutputs(MAX_TEMP = MAX_TEMP) {
     "Dyad": {
       "placement": {
         "diagram": {"iconName": "default", "x1": 1330.0, "y1": 270.0, "x2": 1570.0, "y2": 510.0}
@@ -236,7 +236,7 @@ relations
   connect(outputs.T_stator_winding, T_stator_winding)
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://MotorTemperatureSciML/SimpleThermalModel.svg"},
+    "icons": {"default": "dyad://MotorTemperatureSciMLDemo/SimpleThermalModel.svg"},
     "labels": [
       {"label": "$(instance)", "x": 500, "y": 1100, "layer": "icon", "attrs": {}},
       {

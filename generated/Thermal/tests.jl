@@ -15,7 +15,7 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "Thermal"
 end
 
 
-@testset "`MotorTemperatureSciML.Thermal`" begin
+@testset "`MotorTemperatureSciMLDemo.Thermal`" begin
 include("CapacitanceBlock_test.jl")
 include("Normalizer_test.jl")
 include("TemperatureOutputs_test.jl")

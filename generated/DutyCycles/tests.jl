@@ -15,7 +15,7 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "DutyCycl
 end
 
 
-@testset "`MotorTemperatureSciML.DutyCycles`" begin
+@testset "`MotorTemperatureSciMLDemo.DutyCycles`" begin
 include("DutyCycle2_test.jl")
 include("DutyCycle36_test.jl")
 include("DutyCycle71Formulas_test.jl")
